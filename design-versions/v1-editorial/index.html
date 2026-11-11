@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retorn Â· Stay somewhere that leaves a home behind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Source+Sans+3:ital,wght@0,300..700;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4eee2; --paper-deep:#ece3d2; --ink:#211c16; --ink-soft:#5b5347;
+  --rule:#d8cdb6; --rust:#b4471f; --olive:#5b6b3a; --teal:#3f6670; --gold:#c0892d;
+  --serif:"Fraunces",Georgia,serif; --sans:"Source Sans 3",system-ui,sans-serif; --mono:"Spline Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--sans);
+  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(180,71,31,.025), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(63,102,112,.03), transparent 45%);
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:9999; pointer-events:none; opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+a{color:inherit}
+
+/* masthead */
+.masthead{border-bottom:1px solid var(--rule);background:rgba(244,238,226,.82);backdrop-filter:blur(6px);position:sticky;top:0;z-index:50}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:.14em;text-transform:uppercase}
+.brand .dot{color:var(--rust)}
+.nav{display:flex;gap:30px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+.nav a:hover{color:var(--rust)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--rust)}
+
+/* hero */
+.hero{padding:88px 0 56px;position:relative}
+.hero .issue{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:46px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(44px,7vw,86px);line-height:.98;letter-spacing:-.02em;max-width:14ch;margin:26px 0 24px;font-optical-sizing:auto}
+.hero h1 em{font-style:italic;color:var(--rust);font-weight:400}
+.hero .lede{font-size:21px;line-height:1.5;max-width:52ch;color:var(--ink-soft);font-family:var(--serif);font-weight:300}
+.alt-head{margin-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink-soft)}
+.alt-head b{color:var(--ink)}
+
+.reveal{opacity:0;transform:translateY(16px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}.d4{animation-delay:.46s}
+
+/* two paths */
+.paths{padding:40px 0 80px}
+.paths-head{text-align:center;margin-bottom:44px}
+.paths-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(28px,4vw,42px);letter-spacing:-.01em}
+.paths-head p{color:var(--ink-soft);margin-top:10px;max-width:50ch;margin-left:auto;margin-right:auto}
+.paths-grid{display:grid;grid-template-columns:1fr 64px 1fr;gap:0;align-items:stretch}
+.path{border:1px solid var(--rule);padding:34px 32px;background:var(--paper-deep);display:flex;flex-direction:column}
+.path.now{background:#efe7d6}
+.path.ret{background:var(--paper-deep);border-color:var(--olive)}
+.path .tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.path.now .tag{color:var(--rust)}
+.path.ret .tag{color:var(--olive)}
+.path h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1;margin-bottom:18px}
+.path p{font-size:15.5px;color:var(--ink-soft);margin-bottom:18px}
+.stat-row{display:flex;gap:26px;margin-top:auto;padding-top:20px;border-top:1px dashed var(--rule)}
+.stat{flex:1}
+.stat .num{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1}
+.path.now .stat .num{color:var(--rust)}
+.path.ret .stat .num{color:var(--olive)}
+.stat .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+.versus{display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink-soft)}
+.belong-list{list-style:none;font-size:15px;color:var(--ink-soft)}
+.belong-list li{padding:7px 0 7px 22px;position:relative}
+.belong-list li::before{content:"◆";font-size:9px;position:absolute;left:0;top:11px;color:var(--olive)}
+
+/* cta */
+.cta-band{text-align:center;padding:30px 0 96px}
+.btn{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--paper);padding:17px 38px;border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:var(--rust);border-color:var(--rust)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* strip */
+.model-strip{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--paper-deep);padding:54px 0}
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.mcell h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.mcell p{font-size:15px;color:var(--ink-soft)}
+.mcell .big{font-family:var(--serif);font-weight:300;font-size:24px;color:var(--ink);line-height:1.15;margin-bottom:10px}
+.stars{color:var(--gold);letter-spacing:.1em}
+
+/* footer */
+.foot{padding:52px 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot a{color:var(--ink-soft);text-decoration:none}
+.foot a:hover{color:var(--rust)}
+.disclaimer{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);text-align:center;padding:22px;letter-spacing:.04em;font-style:normal;opacity:.75}
+
+@media(max-width:860px){
+  .paths-grid{grid-template-columns:1fr}
+  .versus{padding:16px 0}
+  .model-grid{grid-template-columns:1fr;gap:28px}
+  .nav{display:none}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">Retorn<span class="dot">.</span></div>
+    <nav class="nav">
+      <a href="guide.html">The Guide</a>
+      <a href="index.html#model">How it works</a>
+      <a href="passport.html">My Passport</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="issue reveal d1">
+      <span>Barcelona · Field Guide No.01</span>
+      <span>A guide to extraordinary stays</span>
+      <span>Autumn 2026</span>
+    </div>
+    <p class="kicker reveal d1">Travel that builds housing</p>
+    <h1 class="reveal d2">Stay somewhere that <em>leaves a home behind</em>.</h1>
+    <p class="lede reveal d3">Book an extraordinary stay in Barcelona. Your host puts capital into a transparent fund that builds permanent cooperative housing, and you are welcomed into the life of the neighbourhood. You give up nothing. A home gets built. Your trip gets warmer and more real.</p>
+    <p class="alt-head reveal d4">Plainer, if you prefer: <b>Great places to stay that help build homes for the people who live there.</b></p>
+  </div>
+</section>
+
+<section class="paths">
+  <div class="wrap">
+    <div class="paths-head">
+      <p class="kicker">Two ways to book the same city</p>
+      <h2>One street, two economies.</h2>
+      <p>Where your money goes decides which one you are feeding.</p>
+    </div>
+    <div class="paths-grid">
+      <article class="path now">
+        <span class="tag">The usual booking</span>
+        <h3>A short-stay flat that used to be someone's home.</h3>
+        <p>Another family priced out so a doorway could become a lockbox. The value leaves with you. On the balconies nearby, the banners read "tourists go home", and it is hard to argue with them.</p>
+        <ul class="belong-list">
+          <li>You meet the keypad, never the street.</li>
+          <li>The building empties as the season fills.</li>
+        </ul>
+        <div class="stat-row">
+          <div class="stat"><div class="num">+68%</div><div class="lab">Rents, last decade</div></div>
+          <div class="stat"><div class="num">+3.4%</div><div class="lab">Wages, same decade</div></div>
+        </div>
+      </article>
+      <div class="versus">vs.</div>
+      <article class="path ret">
+        <span class="tag">Booked through Retorn</span>
+        <h3>A stay whose host is funding a permanent home down the road.</h3>
+        <p>The money you would have spent anyway goes to work. Your host commits capital to a cooperative housing fund, verified on-chain, and you are let into neighbourhood life while you are here.</p>
+        <ul class="belong-list">
+          <li>A seat at a neighbourhood table.</li>
+          <li>Local events, a community dinner, the real city.</li>
+        </ul>
+        <div class="stat-row">
+          <div class="stat"><div class="num">40</div><div class="lab">Homes funded so far</div></div>
+          <div class="stat"><div class="num">3</div><div class="lab">Co-op projects live</div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <a class="btn" href="guide.html">Open the guide →</a>
+</section>
+
+<section class="model-strip" id="model">
+  <div class="wrap">
+    <div class="model-grid">
+      <div class="mcell">
+        <h4>It is a fund, not a gift</h4>
+        <p class="big">Hosts commit capital.</p>
+        <p>Homes get built, and the capital is returned over time. Hosts take a low concessionary 2.5% on what they put in. The point was never the return.</p>
+      </div>
+      <div class="mcell">
+        <h4>The impact star</h4>
+        <p class="big"><span class="stars">★★★</span> Worth the journey.</p>
+        <p>A Michelin-style mark that measures homes funded, never money made. <span class="stars">★</span> worth a stay, <span class="stars">★★</span> worth a detour, <span class="stars">★★★</span> worth the journey. Every star is verified on-chain.</p>
+      </div>
+      <div class="mcell">
+        <h4>Belonging, not a transaction</h4>
+        <p class="big">You get let in.</p>
+        <p>Staying earns membership points that unlock hospitality money cannot buy: a neighbourhood table, a local festa, a community dinner cooked by people who live there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<p class="disclaimer">Real projects, magnitudes illustrative. Built for ETHGlobal Mumbai, 2026.</p>
+
+<footer class="foot">
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;width:100%">
+    <span>Retorn · Barcelona</span>
+    <span><a href="guide.html">Guide</a> · <a href="passport.html">Passport</a> · <a href="index.html#model">How it works</a></span>
+    <span>Fund verified on-chain ✓</span>
+  </div>
+</footer>
+</body>
+</html>

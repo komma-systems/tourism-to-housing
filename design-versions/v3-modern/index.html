@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retorn · Stay somewhere that leaves a home behind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211c17;
+    --ink-soft:#4a4238;
+    --linen:#f6f1e8;
+    --linen-deep:#ece3d4;
+    --paper:#fffdf9;
+    --clay:#b5775a;
+    --terra:#c45c38;
+    --terra-deep:#a84a2b;
+    --sage:#6f7a5e;
+    --line:#e2d8c6;
+    --shadow:0 2px 8px rgba(33,28,23,.06), 0 20px 48px -24px rgba(33,28,23,.22);
+    --radius:18px;
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Figtree',-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--linen);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+
+  /* ---- Nav ---- */
+  .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;background:rgba(246,241,232,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .brand{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--terra);display:inline-block}
+  .nav-links{display:flex;align-items:center;gap:30px;font-size:.95rem;font-weight:500}
+  .nav-links a{color:var(--ink-soft);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:600;cursor:pointer;
+    border:none;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn-primary{background:var(--terra);color:#fff;padding:12px 26px;font-size:.98rem;box-shadow:0 8px 20px -8px rgba(196,92,56,.6)}
+  .btn-primary:hover{background:var(--terra-deep);transform:translateY(-2px)}
+  .btn-ghost{background:var(--paper);color:var(--ink);padding:11px 22px;border:1px solid var(--line)}
+
+  /* ---- Hero ---- */
+  .hero{position:relative;padding:76px 40px 60px;max-width:1240px;margin:0 auto}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--clay);margin-bottom:22px}
+  .eyebrow::before{content:"";width:26px;height:1.5px;background:var(--clay)}
+  h1.headline{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,5vw,4rem);line-height:1.02;
+    letter-spacing:-.02em;margin-bottom:22px}
+  h1.headline em{font-style:italic;color:var(--terra)}
+  .lede{font-size:1.18rem;color:var(--ink-soft);max-width:40ch;margin-bottom:14px}
+  .alt-head{font-size:.9rem;color:var(--clay);font-style:italic;font-family:var(--serif);margin-bottom:30px}
+  .hero-ctas{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .hero-ctas .meta{font-size:.9rem;color:var(--ink-soft)}
+  .hero-visual{position:relative;height:520px}
+  .hero-visual .frame{position:absolute;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .hv1{inset:0 90px 120px 0}
+  .hv2{width:230px;height:290px;right:0;top:120px;border:5px solid var(--paper)}
+  .hv-badge{position:absolute;left:14px;bottom:134px;background:var(--paper);border-radius:14px;padding:14px 18px;
+    box-shadow:var(--shadow);max-width:210px}
+  .hv-badge .stars{color:var(--terra);font-size:.95rem;letter-spacing:2px}
+  .hv-badge .t{font-family:var(--serif);font-weight:600;font-size:1rem;margin-top:3px}
+  .hv-badge .s{font-size:.8rem;color:var(--ink-soft)}
+  .tick{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:600;color:var(--sage);
+    background:rgba(111,122,94,.12);padding:3px 9px;border-radius:999px;margin-top:8px}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}.d5{animation-delay:.45s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* ---- Two paths ---- */
+  .paths{max-width:1240px;margin:40px auto 0;padding:0 40px 80px}
+  .section-head{text-align:center;max-width:52ch;margin:0 auto 46px}
+  .section-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.4vw,2.8rem);letter-spacing:-.02em;line-height:1.08;margin-bottom:14px}
+  .section-head p{color:var(--ink-soft);font-size:1.08rem}
+  .paths-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;position:relative}
+  .path-card{background:var(--paper);border-radius:22px;padding:36px;border:1px solid var(--line)}
+  .path-card.usual{background:#efe7da}
+  .path-card.retorn{border:1.5px solid var(--terra);box-shadow:0 24px 60px -30px rgba(196,92,56,.5)}
+  .path-tag{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+  .path-card.usual .path-tag{color:var(--clay)}
+  .path-card.retorn .path-tag{color:var(--terra)}
+  .path-card h3{font-family:var(--serif);font-weight:500;font-size:1.65rem;margin-bottom:18px;letter-spacing:-.01em}
+  .path-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .path-list li{display:flex;gap:12px;font-size:1.02rem;color:var(--ink-soft)}
+  .path-list li .ic{flex-shrink:0;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:3px}
+  .usual .ic{background:#e0cfc0;color:var(--clay)}
+  .retorn .ic{background:rgba(111,122,94,.18);color:var(--sage)}
+  .stat{margin-top:22px;padding-top:22px;border-top:1px dashed var(--line);display:flex;gap:26px}
+  .stat .n{font-family:var(--serif);font-weight:600;font-size:1.7rem}
+  .usual .stat .n{color:var(--terra-deep)}
+  .retorn .stat .n{color:var(--sage)}
+  .stat .l{font-size:.82rem;color:var(--ink-soft);line-height:1.3}
+  .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:54px;height:54px;border-radius:50%;
+    background:var(--ink);color:var(--linen);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.1rem;box-shadow:var(--shadow)}
+
+  .closing{text-align:center;margin-top:58px}
+  .closing p{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,2rem);font-weight:400;font-style:italic;
+    max-width:24ch;margin:0 auto 26px;line-height:1.3;color:var(--ink)}
+
+  footer{background:var(--ink);color:#d9cfbe;padding:48px 40px;font-size:.92rem}
+  .foot-in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+  .foot-in .brand{color:#fff}
+  .disclaimer{max-width:1240px;margin:20px auto 0;padding:0 40px;font-size:.78rem;color:var(--ink-soft);text-align:center;opacity:.8}
+
+  @media(max-width:900px){
+    .hero-grid,.paths-grid{grid-template-columns:1fr}
+    .hero-visual{height:380px;margin-top:10px}
+    .vs{display:none}
+    .nav{padding:16px 22px}.hero,.paths{padding-left:22px;padding-right:22px}
+    .nav-links a:not(.btn){display:none}
+  }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="dot"></span>Retorn</a>
+    <div class="nav-links">
+      <a href="guide.html">The Guide</a>
+      <a href="index.html#how">How it works</a>
+      <a href="passport.html">My Passport</a>
+      <a href="guide.html" class="btn btn-primary">Browse stays</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow reveal d1">A booking guide for Barcelona</span>
+        <h1 class="headline reveal d2">Stay somewhere that <em>leaves a home behind</em></h1>
+        <p class="lede reveal d3">Book an extraordinary stay. Your nights fund permanent cooperative housing in Barcelona, and you get let into local life while you are here.</p>
+        <p class="alt-head reveal d3">A warmer trip for you. A home that stays for the city.</p>
+        <div class="hero-ctas reveal d4">
+          <a href="guide.html" class="btn btn-primary">Browse stays &rarr;</a>
+          <span class="meta">You give up nothing. A home gets built.</span>
+        </div>
+      </div>
+      <div class="hero-visual reveal d5">
+        <div class="frame hv1"><img src="https://picsum.photos/seed/barcelonabalcony/800/900" alt="A sunlit Barcelona room"></div>
+        <div class="frame hv2"><img src="https://picsum.photos/seed/graciastreet/500/700" alt="A Gracia street"></div>
+        <div class="hv-badge">
+          <div class="stars">&#9733;&#9733;&#9733;</div>
+          <div class="t">Pensio Cooperativa Gracia</div>
+          <div class="s">Worth the journey</div>
+          <span class="tick">&#10003; Verified on-chain</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="paths" id="how">
+    <div class="section-head">
+      <h2>Two ways to spend the same night</h2>
+      <p>Every bed in a tourist city tells a story about who gets to live there. Here are the two stories you can choose between.</p>
+    </div>
+    <div class="paths-grid">
+      <div class="vs">vs</div>
+      <div class="path-card usual">
+        <div class="path-tag">The usual booking</div>
+        <h3>A flat that used to be a home</h3>
+        <ul class="path-list">
+          <li><span class="ic">&times;</span>A neighbour was priced out so the flat could be let to visitors.</li>
+          <li><span class="ic">&times;</span>You stay behind a lockbox, on a street that wishes you were not there.</li>
+          <li><span class="ic">&times;</span>"Tourists go home" is painted on the wall around the corner, and it is fair.</li>
+          <li><span class="ic">&times;</span>Your money leaves the neighbourhood the moment you check out.</li>
+        </ul>
+        <div class="stat">
+          <div><div class="n">+68%</div><div class="l">Barcelona rents over the decade</div></div>
+          <div><div class="n">+3.4%</div><div class="l">Local wages over the same decade</div></div>
+        </div>
+      </div>
+      <div class="path-card retorn">
+        <div class="path-tag">&#9733; The Retorn way</div>
+        <h3>A night that funds a permanent home</h3>
+        <ul class="path-list">
+          <li><span class="ic">&#10003;</span>Your stay pays into a transparent fund that builds cooperative housing for good.</li>
+          <li><span class="ic">&#10003;</span>You are welcomed in: a neighbourhood table, a local event, a community dinner.</li>
+          <li><span class="ic">&#10003;</span>Every home funded is shown on-chain, so you can see exactly what your trip did.</li>
+          <li><span class="ic">&#10003;</span>You leave with membership points and a warmer memory of the city.</li>
+        </ul>
+        <div class="stat">
+          <div><div class="n">40</div><div class="l">Permanent homes funded so far</div></div>
+          <div><div class="n">0%</div><div class="l">Taken out of the neighbourhood</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="closing">
+      <p>&ldquo;You give up nothing, a home gets built, and your trip feels like it belongs somewhere.&rdquo;</p>
+      <a href="guide.html" class="btn btn-primary">Find your stay &rarr;</a>
+    </div>
+  </section>
+
+  <p class="disclaimer">Real projects, magnitudes illustrative. La 111, Vida Inclusiva and La Corrala are genuine Barcelona housing cooperatives; the figures shown are for demonstration.</p>
+
+  <footer>
+    <div class="foot-in">
+      <a href="index.html" class="brand"><span class="dot"></span>Retorn</a>
+      <div style="display:flex;gap:28px;flex-wrap:wrap">
+        <a href="guide.html">The Guide</a>
+        <a href="passport.html">My Passport</a>
+        <a href="index.html#how">How it works</a>
+      </div>
+      <span style="opacity:.6">Built for ETHGlobal Mumbai 2026</span>
+    </div>
+  </footer>
+</body>
+</html>

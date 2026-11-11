@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retorn · The guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2e8d4;--paper-2:#ebdcc1;--paper-3:#e3d1ae;--kraft:#d8bd8f;--card:#f9f2e3;--card-2:#f4ead6;
+  --ink:#332a1f;--ink-soft:#5c5041;--ink-faint:#8a7c66;
+  --terracotta:#bd5b3d;--terracotta-deep:#9b4529;--olive:#6c7a4a;--olive-deep:#4f5c34;
+  --ochre:#c98a2b;--marigold:#f3ba1c;--thread:#c45a3c;
+  --sh1:rgba(63,48,30,.10);--sh2:rgba(63,48,30,.20);--sh3:rgba(63,48,30,.28);
+  --serif:'Fraunces',Georgia,serif;--sans:'Nunito Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background-color:var(--paper);line-height:1.62;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% 8%,rgba(201,138,43,.10),transparent 42%),radial-gradient(circle at 92% 70%,rgba(108,122,74,.10),transparent 46%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}
+.paper{background-color:var(--card);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)' opacity='0.05'/%3E%3C/svg%3E")}
+.lift{box-shadow:5px 9px 22px var(--sh2)}
+.lift-lg{box-shadow:9px 16px 34px var(--sh3)}
+
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px clamp(18px,5vw,56px);position:sticky;top:0;z-index:60;background:rgba(242,232,212,.86);backdrop-filter:blur(8px);border-bottom:1px solid rgba(53,44,34,.09)}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-.02em;display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand .mark{width:20px;height:22px;display:inline-block;filter:drop-shadow(1px 2px 1px var(--sh2))}
+.navlinks{display:flex;gap:26px;align-items:center;font-weight:700;font-size:.92rem}
+.navlinks a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+.navlinks a:hover,.navlinks a.active{color:var(--terracotta)}
+.btn{font-family:var(--sans);font-weight:800;background:var(--marigold);color:var(--ink);border:none;padding:11px 22px;border-radius:3px 15px 4px 16px/16px 4px 15px 3px;box-shadow:3px 4px 0 rgba(155,69,41,.28);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s;font-size:.96rem}
+.btn:hover{transform:translate(-1px,-2px);box-shadow:4px 6px 0 rgba(155,69,41,.34)}
+.btn.terra{background:var(--terracotta);color:var(--paper)}
+@media(max-width:620px){.navlinks a:not(.btn){display:none}}
+
+.head{max-width:1200px;margin:0 auto;padding:clamp(38px,6vw,66px) clamp(18px,5vw,56px) 6px}
+.eyebrow{font-weight:800;letter-spacing:.17em;text-transform:uppercase;font-size:.75rem;color:var(--terracotta-deep);margin-bottom:14px}
+.head h1{font-size:clamp(2.1rem,5vw,3.4rem);max-width:16ch;margin-bottom:12px}
+.head p{color:var(--ink-soft);max-width:52ch;font-size:1.08rem}
+
+/* impact star key */
+.starkey{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0 0;font-size:.9rem;color:var(--ink-soft);align-items:center}
+.starkey .k{display:flex;gap:8px;align-items:center}
+.pstar{display:inline-flex;gap:1px}
+.pstar svg{width:16px;height:16px;filter:drop-shadow(1px 1px 0 rgba(155,69,41,.3))}
+.verif-tick{display:inline-flex;align-items:center;gap:5px;color:var(--olive-deep);font-weight:700}
+.verif-tick svg{width:14px;height:14px}
+
+/* filter */
+.filterbar{max-width:1200px;margin:30px auto 0;padding:0 clamp(18px,5vw,56px);display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.filterbar .lbl{font-weight:800;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-right:4px}
+.chip{font-family:var(--sans);font-weight:700;font-size:.9rem;background:var(--paper-2);border:1px solid rgba(53,44,34,.14);color:var(--ink-soft);padding:8px 15px;border-radius:3px 12px 3px 12px/12px 3px 12px 3px;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{background:#e3d4b6}
+.chip.on{background:var(--terracotta);color:var(--paper);border-color:var(--terracotta-deep)}
+.chip .pstar svg{width:13px;height:13px}
+.chip.on .pstar svg path{fill:#f2e8d4}
+
+/* grid */
+.grid{max-width:1200px;margin:32px auto 54px;padding:0 clamp(18px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:34px}
+
+/* booking card: cut-paper collage image + crisp body */
+.card{position:relative;border-radius:5px 16px 5px 16px/16px 5px 16px 5px;background:var(--card);box-shadow:7px 12px 28px var(--sh3);overflow:hidden;transition:transform .22s,box-shadow .22s;transform:rotate(var(--tilt,0deg));text-decoration:none;display:block}
+.card:nth-child(odd){--tilt:-.6deg}.card:nth-child(even){--tilt:.7deg}
+.card:hover{transform:translateY(-7px) rotate(0deg);box-shadow:9px 18px 36px var(--sh3)}
+.scene{position:relative;height:180px;overflow:hidden}
+.scene svg{display:block;width:100%;height:100%}
+/* torn paper edge where collage meets the card body */
+.scene::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:15px;background:var(--card);
+  clip-path:polygon(0 58%,5% 36%,10% 62%,16% 40%,22% 64%,28% 42%,34% 62%,40% 40%,47% 64%,53% 42%,59% 62%,65% 40%,71% 64%,77% 42%,83% 62%,89% 40%,95% 64%,100% 46%,100% 100%,0 100%)}
+/* star ribbon on a scrap of paper */
+.ribbon{position:absolute;top:13px;left:13px;background:var(--card);padding:6px 11px;border-radius:3px 11px 3px 11px/11px 3px 11px 3px;box-shadow:2px 3px 7px var(--sh2);display:flex;align-items:center;gap:8px;z-index:3;transform:rotate(-2deg)}
+.ribbon .pstar svg{width:15px;height:15px}
+.ribbon .vtick{display:flex;align-items:center;gap:3px;font-size:.64rem;font-weight:800;color:var(--olive-deep);text-transform:uppercase;letter-spacing:.03em}
+.ribbon .vtick svg{width:11px;height:11px}
+.body{padding:18px 20px 22px}
+.body .name{font-family:var(--serif);font-weight:600;font-size:1.28rem;margin-bottom:1px;line-height:1.1}
+.body .hood{color:var(--ink-soft);font-size:.9rem;margin-bottom:13px}
+.hook{display:flex;gap:9px;align-items:flex-start;font-size:.95rem;margin-bottom:11px}
+.hook .ic{flex:0 0 auto;width:19px;height:19px;margin-top:2px;filter:drop-shadow(1px 1px 0 rgba(155,69,41,.25))}
+.ambient{display:flex;gap:8px;align-items:center;font-style:italic;font-family:var(--serif);color:var(--olive-deep);font-size:.92rem;margin-bottom:17px}
+.ambient .thr{flex:0 0 auto;width:18px;height:18px}
+.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price b{font-family:var(--serif);font-weight:600;font-size:1.26rem}
+.price span{color:var(--ink-soft);font-size:.84rem}
+.empty-note{text-align:center;color:var(--ink-soft);grid-column:1/-1;padding:40px;font-style:italic;font-family:var(--serif);display:none}
+
+.disclaimer{font-size:.82rem;color:var(--ink-soft);opacity:.85;text-align:center;max-width:58ch;margin:0 auto;padding:0 20px 46px}
+footer{padding:46px clamp(18px,5vw,56px);border-top:1px solid rgba(53,44,34,.1);color:var(--ink-soft);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:1200px;margin:0 auto}
+footer a{text-decoration:none;color:var(--terracotta-deep);font-weight:700}
+.sep{color:var(--terracotta);padding:0 .35em}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="brand">
+    <svg class="mark" viewBox="0 0 24 26" aria-hidden="true"><path d="M2 11L12 2l10 9v13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" fill="#bd5b3d"/><path d="M2 11L12 2l10 9z" fill="#9b4529"/><rect x="9" y="15" width="6" height="9" fill="#f2e8d4"/><rect x="4.5" y="13.5" width="4" height="4" fill="#f3ba1c"/></svg>
+    Retorn
+  </a>
+  <div class="navlinks">
+    <a href="guide.html" class="active">The guide</a>
+    <a href="stay.html">A stay</a>
+    <a href="passport.html">My passport</a>
+    <a href="passport.html" class="btn">My passport</a>
+  </div>
+</nav>
+
+<header class="head">
+  <p class="eyebrow">The guide</p>
+  <h1>Book a stay. Build a home.</h1>
+  <p>Every place here is rated by a Michelin Impact Star, which measures the housing it funds. The more homes a stay helps build, the higher it climbs.</p>
+  <div class="starkey">
+    <div class="k"><span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span> Worth a stay</div>
+    <div class="k"><span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span> Worth a detour</div>
+    <div class="k"><span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span> Worth the journey</div>
+    <div class="k verif-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg> Verified on-chain</div>
+  </div>
+</header>
+
+<div class="filterbar">
+  <span class="lbl">Filter by star</span>
+  <button class="chip on" data-f="all">All stays</button>
+  <button class="chip" data-f="3"><span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span> Worth the journey</button>
+  <button class="chip" data-f="2"><span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span> Worth a detour</button>
+  <button class="chip" data-f="1"><span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span> Worth a stay</button>
+</div>
+
+<main class="grid" id="grid">
+
+  <!-- CARD 1: Pensió Cooperativa Gràcia ★★★ funds La 111 -->
+  <a class="card" href="stay.html" data-star="3">
+    <div class="scene">
+      <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-label="Cut-paper courtyard in Gràcia">
+        <rect width="320" height="180" fill="#ebdcc1"/>
+        <circle cx="252" cy="44" r="30" fill="#f3ba1c"/>
+        <path d="M0 120 Q90 92 180 116 T320 108 L320 180 L0 180 Z" fill="#6c7a4a"/>
+        <rect x="26" y="52" width="56" height="128" fill="#bd5b3d"/>
+        <rect x="82" y="70" width="48" height="110" fill="#9b4529"/>
+        <rect x="130" y="40" width="60" height="140" fill="#d8bd8f"/>
+        <rect x="38" y="66" width="14" height="16" fill="#f9f2e3"/><rect x="58" y="66" width="14" height="16" fill="#f3ba1c"/>
+        <rect x="38" y="96" width="14" height="16" fill="#f3ba1c"/><rect x="58" y="96" width="14" height="16" fill="#f9f2e3"/>
+        <rect x="144" y="56" width="16" height="18" fill="#f9f2e3"/><rect x="166" y="56" width="16" height="18" fill="#f3ba1c"/>
+        <rect x="144" y="88" width="16" height="18" fill="#f3ba1c"/><rect x="166" y="88" width="16" height="18" fill="#f9f2e3"/>
+        <path d="M190 118 Q230 150 230 180 L190 180 Z" fill="#c98a2b"/>
+        <circle cx="236" cy="108" r="10" fill="#6c7a4a"/>
+      </svg>
+    </div>
+    <div class="ribbon">
+      <span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span>
+      <span class="vtick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>verified</span>
+    </div>
+    <div class="body">
+      <div class="name">Pensió Cooperativa Gràcia</div>
+      <div class="hood">Vila de Gràcia · €96 / night</div>
+      <div class="hook"><span class="ic"><svg viewBox="0 0 24 24" fill="#f3ba1c"><path d="M12 2l2.4 5.4 5.9.5-4.5 3.9 1.4 5.8L12 20.4 6.8 23.6l1.4-5.8L3.7 13.9l5.9-.5z"/></svg></span><span>Get let into the neighbourhood: a seat at the community table and the Thursday supper club.</span></div>
+      <div class="ambient"><svg class="thr" viewBox="0 0 24 24" fill="none" stroke="#c45a3c" stroke-width="2.4"><path d="M3 5c6 4 12-4 18 0M3 12c6 4 12-4 18 0M3 19c6 4 12-4 18 0"/></svg>Funds local housing at La 111, Poblenou</div>
+      <div class="cardfoot">
+        <div class="price"><b>€96</b><span> / night</span></div>
+        <span class="btn terra">Book</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- CARD 2: Hostal Trinitat ★★ funds Vida Inclusiva -->
+  <a class="card" href="stay.html" data-star="2">
+    <div class="scene">
+      <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-label="Cut-paper sunlit street in Trinitat Nova">
+        <rect width="320" height="180" fill="#f4ead6"/>
+        <circle cx="70" cy="48" r="34" fill="#f3ba1c"/>
+        <path d="M0 132 Q120 104 240 128 T320 120 L320 180 L0 180 Z" fill="#c98a2b"/>
+        <rect x="150" y="60" width="52" height="120" fill="#bd5b3d"/>
+        <rect x="202" y="80" width="46" height="100" fill="#9b4529"/>
+        <rect x="248" y="48" width="56" height="132" fill="#6c7a4a"/>
+        <rect x="162" y="74" width="14" height="16" fill="#f3ba1c"/><rect x="180" y="74" width="12" height="16" fill="#f9f2e3"/>
+        <rect x="262" y="62" width="16" height="18" fill="#f3ba1c"/><rect x="284" y="62" width="14" height="18" fill="#f9f2e3"/>
+        <rect x="262" y="94" width="16" height="18" fill="#f9f2e3"/><rect x="284" y="94" width="14" height="18" fill="#f3ba1c"/>
+      </svg>
+    </div>
+    <div class="ribbon">
+      <span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span>
+      <span class="vtick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>verified</span>
+    </div>
+    <div class="body">
+      <div class="name">Hostal Trinitat</div>
+      <div class="hood">Trinitat Nova · €71 / night</div>
+      <div class="hook"><span class="ic"><svg viewBox="0 0 24 24" fill="#f3ba1c"><path d="M12 2l2.4 5.4 5.9.5-4.5 3.9 1.4 5.8L12 20.4 6.8 23.6l1.4-5.8L3.7 13.9l5.9-.5z"/></svg></span><span>Get let into the neighbourhood: a guided walk with residents and the Sunday market breakfast.</span></div>
+      <div class="ambient"><svg class="thr" viewBox="0 0 24 24" fill="none" stroke="#c45a3c" stroke-width="2.4"><path d="M3 5c6 4 12-4 18 0M3 12c6 4 12-4 18 0M3 19c6 4 12-4 18 0"/></svg>Funds the Vida Inclusiva homes nearby</div>
+      <div class="cardfoot">
+        <div class="price"><b>€71</b><span> / night</span></div>
+        <span class="btn terra">Book</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- CARD 3: Casa Teixidora ★★★ funds La 111 -->
+  <a class="card" href="stay.html" data-star="3">
+    <div class="scene">
+      <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-label="Cut-paper rooftop in Poblenou">
+        <rect width="320" height="180" fill="#ebdcc1"/>
+        <circle cx="160" cy="40" r="26" fill="#f3ba1c"/>
+        <path d="M0 110 L80 70 L160 110 L240 68 L320 110 L320 180 L0 180 Z" fill="#9b4529"/>
+        <rect x="24" y="110" width="60" height="70" fill="#bd5b3d"/>
+        <rect x="120" y="110" width="80" height="70" fill="#d8bd8f"/>
+        <rect x="240" y="110" width="60" height="70" fill="#6c7a4a"/>
+        <rect x="36" y="124" width="14" height="16" fill="#f3ba1c"/><rect x="58" y="124" width="14" height="16" fill="#f9f2e3"/>
+        <rect x="136" y="124" width="16" height="18" fill="#f9f2e3"/><rect x="166" y="124" width="16" height="18" fill="#f3ba1c"/>
+        <rect x="256" y="124" width="14" height="16" fill="#f3ba1c"/>
+        <path d="M78 46 L84 60 L98 60 L87 69 L92 84 L78 75 L64 84 L69 69 L58 60 L72 60 Z" fill="#c98a2b"/>
+      </svg>
+    </div>
+    <div class="ribbon">
+      <span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span>
+      <span class="vtick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>verified</span>
+    </div>
+    <div class="body">
+      <div class="name">Casa Teixidora</div>
+      <div class="hood">Poblenou · €104 / night</div>
+      <div class="hook"><span class="ic"><svg viewBox="0 0 24 24" fill="#f3ba1c"><path d="M12 2l2.4 5.4 5.9.5-4.5 3.9 1.4 5.8L12 20.4 6.8 23.6l1.4-5.8L3.7 13.9l5.9-.5z"/></svg></span><span>Get let into the neighbourhood: a community dinner in a former textile hall and a potter's open studio.</span></div>
+      <div class="ambient"><svg class="thr" viewBox="0 0 24 24" fill="none" stroke="#c45a3c" stroke-width="2.4"><path d="M3 5c6 4 12-4 18 0M3 12c6 4 12-4 18 0M3 19c6 4 12-4 18 0"/></svg>Funds the La 111 homes in Poblenou</div>
+      <div class="cardfoot">
+        <div class="price"><b>€104</b><span> / night</span></div>
+        <span class="btn terra">Book</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- CARD 4: El Replà de Poble-sec ★ funds La Corrala (newest) -->
+  <a class="card" href="stay.html" data-star="1">
+    <div class="scene">
+      <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-label="Cut-paper bright room in Poble-sec">
+        <rect width="320" height="180" fill="#f4ead6"/>
+        <circle cx="250" cy="52" r="30" fill="#f3ba1c"/>
+        <path d="M0 126 Q160 98 320 124 L320 180 L0 180 Z" fill="#6c7a4a"/>
+        <rect x="40" y="70" width="70" height="110" fill="#d8bd8f"/>
+        <rect x="110" y="56" width="60" height="124" fill="#bd5b3d"/>
+        <rect x="170" y="84" width="54" height="96" fill="#9b4529"/>
+        <rect x="54" y="84" width="16" height="18" fill="#f3ba1c"/><rect x="80" y="84" width="16" height="18" fill="#f9f2e3"/>
+        <rect x="124" y="70" width="16" height="18" fill="#f9f2e3"/><rect x="146" y="70" width="16" height="18" fill="#f3ba1c"/>
+        <rect x="124" y="102" width="16" height="18" fill="#f3ba1c"/>
+      </svg>
+    </div>
+    <div class="ribbon">
+      <span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span>
+      <span class="vtick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>verified</span>
+    </div>
+    <div class="body">
+      <div class="name">El Replà de Poble-sec</div>
+      <div class="hood">Poble-sec · €58 / night</div>
+      <div class="hook"><span class="ic"><svg viewBox="0 0 24 24" fill="#f3ba1c"><path d="M12 2l2.4 5.4 5.9.5-4.5 3.9 1.4 5.8L12 20.4 6.8 23.6l1.4-5.8L3.7 13.9l5.9-.5z"/></svg></span><span>Get let into the neighbourhood: a vermouth evening with the stairwell and the best menú del dia tip-off.</span></div>
+      <div class="ambient"><svg class="thr" viewBox="0 0 24 24" fill="none" stroke="#c45a3c" stroke-width="2.4"><path d="M3 5c6 4 12-4 18 0M3 12c6 4 12-4 18 0M3 19c6 4 12-4 18 0"/></svg>Funds La Corrala, the newest project, in Poble-sec</div>
+      <div class="cardfoot">
+        <div class="price"><b>€58</b><span> / night</span></div>
+        <span class="btn terra">Book</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- CARD 5: Casa Garum ★ funds La Corrala -->
+  <a class="card" href="stay.html" data-star="1">
+    <div class="scene">
+      <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-label="Cut-paper terrace in Poble-sec">
+        <rect width="320" height="180" fill="#ebdcc1"/>
+        <circle cx="90" cy="46" r="28" fill="#f3ba1c"/>
+        <path d="M0 118 Q110 150 220 120 T320 128 L320 180 L0 180 Z" fill="#c98a2b"/>
+        <rect x="150" y="58" width="56" height="122" fill="#9b4529"/>
+        <rect x="206" y="74" width="50" height="106" fill="#bd5b3d"/>
+        <rect x="256" y="52" width="52" height="128" fill="#6c7a4a"/>
+        <rect x="162" y="72" width="14" height="16" fill="#f3ba1c"/><rect x="184" y="72" width="12" height="16" fill="#f9f2e3"/>
+        <rect x="268" y="66" width="16" height="18" fill="#f9f2e3"/><rect x="290" y="66" width="12" height="18" fill="#f3ba1c"/>
+        <path d="M40 110 l10 0 0 70 -10 0 z" fill="#6c7a4a"/>
+        <circle cx="45" cy="104" r="14" fill="#6c7a4a"/>
+      </svg>
+    </div>
+    <div class="ribbon">
+      <span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span>
+      <span class="vtick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>verified</span>
+    </div>
+    <div class="body">
+      <div class="name">Casa Garum</div>
+      <div class="hood">Poble-sec · €64 / night</div>
+      <div class="hook"><span class="ic"><svg viewBox="0 0 24 24" fill="#f3ba1c"><path d="M12 2l2.4 5.4 5.9.5-4.5 3.9 1.4 5.8L12 20.4 6.8 23.6l1.4-5.8L3.7 13.9l5.9-.5z"/></svg></span><span>Get let into the neighbourhood: a rooftop supper looking at Montjuïc and a neighbours' film night.</span></div>
+      <div class="ambient"><svg class="thr" viewBox="0 0 24 24" fill="none" stroke="#c45a3c" stroke-width="2.4"><path d="M3 5c6 4 12-4 18 0M3 12c6 4 12-4 18 0M3 19c6 4 12-4 18 0"/></svg>Funds La Corrala, the newest project, in Poble-sec</div>
+      <div class="cardfoot">
+        <div class="price"><b>€64</b><span> / night</span></div>
+        <span class="btn terra">Book</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- CARD 6: Finca Gaudinenca ★★ funds Vida Inclusiva -->
+  <a class="card" href="stay.html" data-star="2">
+    <div class="scene">
+      <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-label="Cut-paper modernista facade in the Eixample">
+        <rect width="320" height="180" fill="#f4ead6"/>
+        <circle cx="266" cy="42" r="26" fill="#f3ba1c"/>
+        <path d="M0 128 Q160 108 320 128 L320 180 L0 180 Z" fill="#6c7a4a"/>
+        <rect x="90" y="40" width="140" height="140" fill="#bd5b3d"/>
+        <rect x="100" y="52" width="18" height="24" fill="#f3ba1c"/><rect x="126" y="52" width="18" height="24" fill="#f9f2e3"/><rect x="152" y="52" width="18" height="24" fill="#f3ba1c"/><rect x="178" y="52" width="18" height="24" fill="#f9f2e3"/><rect x="204" y="52" width="18" height="24" fill="#f3ba1c"/>
+        <rect x="100" y="90" width="18" height="24" fill="#f9f2e3"/><rect x="126" y="90" width="18" height="24" fill="#f3ba1c"/><rect x="152" y="90" width="18" height="24" fill="#f9f2e3"/><rect x="178" y="90" width="18" height="24" fill="#f3ba1c"/><rect x="204" y="90" width="18" height="24" fill="#f9f2e3"/>
+        <path d="M90 40 Q160 16 230 40 Z" fill="#9b4529"/>
+      </svg>
+    </div>
+    <div class="ribbon">
+      <span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span>
+      <span class="vtick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>verified</span>
+    </div>
+    <div class="body">
+      <div class="name">Finca Gaudinenca</div>
+      <div class="hood">Dreta de l'Eixample · €88 / night</div>
+      <div class="hook"><span class="ic"><svg viewBox="0 0 24 24" fill="#f3ba1c"><path d="M12 2l2.4 5.4 5.9.5-4.5 3.9 1.4 5.8L12 20.4 6.8 23.6l1.4-5.8L3.7 13.9l5.9-.5z"/></svg></span><span>Get let into the neighbourhood: a modernista balcony concert and a residents' ceramics workshop.</span></div>
+      <div class="ambient"><svg class="thr" viewBox="0 0 24 24" fill="none" stroke="#c45a3c" stroke-width="2.4"><path d="M3 5c6 4 12-4 18 0M3 12c6 4 12-4 18 0M3 19c6 4 12-4 18 0"/></svg>Funds the Vida Inclusiva homes in Trinitat Nova</div>
+      <div class="cardfoot">
+        <div class="price"><b>€88</b><span> / night</span></div>
+        <span class="btn terra">Book</span>
+      </div>
+    </div>
+  </a>
+
+  <div class="empty-note" id="empty">No stays at that rating just yet. Try another star.</div>
+</main>
+
+<p class="disclaimer">Real cooperative housing projects in Barcelona (La 111 / La Dinamo, Vida Inclusiva / Perviure + TEB, La Corrala / Sostre Cívic). Magnitudes shown are illustrative for this design preview.</p>
+
+<footer>
+  <span>Retorn <span class="sep">·</span> A booking guide that builds homes <span class="sep">·</span> Barcelona</span>
+  <span><a href="index.html">Home</a> &nbsp; <a href="stay.html">A stay</a> &nbsp; <a href="passport.html">My passport</a></span>
+</footer>
+
+<script>
+  const chips=document.querySelectorAll('.chip');
+  const cards=document.querySelectorAll('.card');
+  const empty=document.getElementById('empty');
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    chips.forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    const f=c.dataset.f;let shown=0;
+    cards.forEach(card=>{
+      const ok=(f==='all'||card.dataset.star===f);
+      card.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  }));
+</script>
+</body>
+</html>

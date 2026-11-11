@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retorn Â· The guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ead9;--paper-2:#ede0c8;--ink:#352c22;--ink-soft:#5c5041;
+  --terracotta:#bd5b3d;--terracotta-deep:#9b4529;--olive:#6c7a4a;--olive-deep:#4f5c34;
+  --ochre:#c98a2b;--marigold:#f2b61e;--card:#f8f1e2;--shadow:rgba(63,48,30,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',sans-serif;color:var(--ink);background-color:var(--paper);
+  background-image:radial-gradient(circle at 15% 10%,rgba(201,138,43,.07),transparent 40%),radial-gradient(circle at 90% 60%,rgba(108,122,74,.08),transparent 45%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;line-height:1.05;letter-spacing:-0.01em}
+a{color:inherit}
+.paper{background-color:var(--card);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)' opacity='0.06'/%3E%3C/svg%3E")}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,64px);position:sticky;top:0;z-index:50;background:rgba(243,234,217,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(53,44,34,.08)}
+.brand{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .dot{width:12px;height:14px;background:var(--terracotta);display:inline-block;clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%);transform:rotate(-4deg)}
+.navlinks{display:flex;gap:28px;align-items:center;font-weight:600;font-size:.95rem}
+.navlinks a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+.navlinks a:hover,.navlinks a.active{color:var(--terracotta)}
+.btn{font-family:'Nunito Sans',sans-serif;font-weight:700;background:var(--marigold);color:var(--ink);border:none;padding:11px 22px;border-radius:2px 14px 4px 16px/16px 4px 14px 2px;box-shadow:3px 4px 0 rgba(155,69,41,.25);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s;font-size:.98rem}
+.btn:hover{transform:translate(-1px,-2px);box-shadow:4px 6px 0 rgba(155,69,41,.3)}
+.btn.terra{background:var(--terracotta);color:var(--paper)}
+
+.head{max-width:1200px;margin:0 auto;padding:clamp(40px,6vw,70px) clamp(20px,5vw,64px) 10px}
+.eyebrow{font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:var(--terracotta-deep);margin-bottom:16px}
+.head h1{font-size:clamp(2.2rem,5vw,3.6rem);max-width:16ch;margin-bottom:14px}
+.head p{color:var(--ink-soft);max-width:52ch;font-size:1.12rem}
+
+/* impact star key */
+.starkey{display:flex;gap:26px;flex-wrap:wrap;margin:26px 0 0;font-size:.92rem;color:var(--ink-soft)}
+.starkey .k{display:flex;gap:9px;align-items:center}
+.starkey .s{color:var(--terracotta);letter-spacing:1px;font-size:1rem}
+
+/* filter */
+.filterbar{max-width:1200px;margin:34px auto 0;padding:0 clamp(20px,5vw,64px);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.filterbar .lbl{font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-right:6px}
+.chip{font-family:'Nunito Sans',sans-serif;font-weight:600;font-size:.92rem;background:var(--paper-2);border:1px solid rgba(53,44,34,.14);color:var(--ink-soft);padding:8px 16px;border-radius:3px 12px 3px 12px/12px 3px 12px 3px;cursor:pointer;transition:all .18s}
+.chip:hover{background:#e3d4b6}
+.chip.on{background:var(--terracotta);color:var(--paper);border-color:var(--terracotta-deep)}
+.chip .s{letter-spacing:1px}
+
+/* grid */
+.grid{max-width:1200px;margin:34px auto 60px;padding:0 clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:34px}
+
+/* booking card */
+.card{position:relative;border-radius:5px 16px 5px 16px/16px 5px 16px 5px;box-shadow:6px 11px 26px var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s;transform:rotate(var(--tilt,0deg))}
+.card:nth-child(odd){--tilt:-.5deg}.card:nth-child(even){--tilt:.6deg}
+.card:hover{transform:translateY(-6px) rotate(0deg);box-shadow:8px 16px 32px var(--shadow)}
+.card .photo{position:relative;height:210px;overflow:hidden}
+.card .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .photo img{transform:scale(1.05)}
+/* torn paper edge under photo */
+.card .photo::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:16px;background:var(--card);
+  clip-path:polygon(0 60%,4% 40%,9% 65%,14% 42%,20% 66%,26% 44%,32% 64%,38% 42%,45% 66%,51% 44%,57% 64%,63% 42%,70% 66%,76% 44%,82% 64%,88% 42%,94% 66%,100% 48%,100% 100%,0 100%)}
+.ribbon{position:absolute;top:14px;left:14px;background:var(--card);padding:7px 12px 7px 11px;border-radius:3px 11px 3px 11px/11px 3px 11px 3px;box-shadow:2px 3px 7px var(--shadow);display:flex;align-items:center;gap:7px}
+.ribbon .stars{color:var(--terracotta);letter-spacing:1.5px;font-size:1.02rem}
+.ribbon .verif{display:flex;align-items:center;gap:3px;font-size:.68rem;font-weight:700;color:var(--olive-deep);text-transform:uppercase;letter-spacing:.04em}
+.ribbon .verif svg{width:12px;height:12px}
+.body{padding:20px 22px 24px}
+.body .name{font-family:'Fraunces',serif;font-weight:600;font-size:1.35rem;margin-bottom:2px}
+.body .hood{color:var(--ink-soft);font-size:.92rem;margin-bottom:14px}
+.hook{display:flex;gap:9px;align-items:flex-start;font-size:.97rem;margin-bottom:12px}
+.hook .ic{flex:0 0 auto;width:20px;height:20px;color:var(--marigold);margin-top:1px}
+.hook .ic svg{width:20px;height:20px}
+.ambient{display:flex;gap:8px;align-items:center;font-style:italic;font-family:'Fraunces',serif;color:var(--olive-deep);font-size:.95rem;margin-bottom:18px}
+.ambient .thr{width:18px;height:18px}
+.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.price{font-size:1.05rem}
+.price b{font-family:'Fraunces',serif;font-weight:600;font-size:1.3rem}
+.price span{color:var(--ink-soft);font-size:.86rem}
+.empty-note{text-align:center;color:var(--ink-soft);grid-column:1/-1;padding:40px;font-style:italic;font-family:'Fraunces',serif;display:none}
+
+.disclaimer{font-size:.82rem;color:var(--ink-soft);opacity:.85;text-align:center;max-width:56ch;margin:0 auto;padding:0 20px 50px}
+footer{padding:48px clamp(20px,5vw,64px);border-top:1px solid rgba(53,44,34,.1);color:var(--ink-soft);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;max-width:1200px;margin:0 auto}
+footer a{text-decoration:none;color:var(--terracotta-deep);font-weight:600}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="brand"><span class="dot"></span>Retorn</a>
+  <div class="navlinks">
+    <a href="guide.html" class="active">The guide</a>
+    <a href="stay.html">A stay</a>
+    <a href="passport.html">My passport</a>
+    <a href="passport.html" class="btn">My passport</a>
+  </div>
+</nav>
+
+<header class="head">
+  <p class="eyebrow">The guide</p>
+  <h1>Book a stay. Build a home.</h1>
+  <p>Every place here is rated by a Michelin Impact Star, which measures the housing it funds. The more homes a stay helps build, the higher it climbs.</p>
+  <div class="starkey">
+    <div class="k"><span class="s">★</span> Worth a stay</div>
+    <div class="k"><span class="s">★★</span> Worth a detour</div>
+    <div class="k"><span class="s">★★★</span> Worth the journey</div>
+    <div class="k" style="color:var(--olive-deep);font-weight:600">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+      Verified on-chain
+    </div>
+  </div>
+</header>
+
+<div class="filterbar">
+  <span class="lbl">Filter by star</span>
+  <button class="chip on" data-f="all">All stays</button>
+  <button class="chip" data-f="3"><span class="s">★★★</span> &nbsp;Worth the journey</button>
+  <button class="chip" data-f="2"><span class="s">★★</span> &nbsp;Worth a detour</button>
+  <button class="chip" data-f="1"><span class="s">★</span> &nbsp;Worth a stay</button>
+</div>
+
+<main class="grid" id="grid">
+  <!-- CARD 1 -->
+  <a class="card paper" href="stay.html" data-star="3">
+    <div class="photo"><img src="https://picsum.photos/seed/graciacourtyard/640/420" alt="Interior courtyard of a Gràcia cooperative pension"></div>
+    <div class="ribbon"><span class="stars">★★★</span>
+      <span class="verif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>verified</span></div>
+    <div class="body">
+      <div class="name">Pensió Cooperativa Gràcia</div>
+      <div class="hood">Vila de Gràcia</div>
+      <div class="hook"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.4 5.9.5-4.5 3.9 1.4 5.8L12 20.4 6.8 23.6l1.4-5.8L3.7 13.9l5.9-.5z"/></svg></span>
+        <span>Get let into the neighbourhood: a seat at the community table and the Thursday supper club.</span></div>
+      <div class="ambient"><svg class="thr" viewBox="0 0 24 24" fill="none" stroke="#c45a3c" stroke-width="2.4"><path d="M3 5c6 4 12-4 18 0M3 12c6 4 12-4 18 0M3 19c6 4 12-4 18 0"/></svg>Funds permanent housing in Trinitat Nova</div>
+      <div class="cardfoot">
+        <div class="price"><b>€96</b><span> / night</span></div>
+        <span class="btn terra">Book</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- CARD 2 -->
+  <a class="card paper" href="stay.html" data-star="2">
+    <div class="photo"><img src="https://picsum.photos/seed/hostaltrinitat/640/420" alt="Sunlit room in Hostal Trinitat"></div>
+    <div class="ribbon"><span class="stars">★★</span>
+      <span class="verif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>verified</span></div>
+    <div class="body">
+      <div class="name">Hostal Trinitat</div>
+      <div class="hood">Trinitat Nova</div>
+      <div class="hook"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.4 5.9.5-4.5 3.9 1.4 5.8L12 20.4 6.8 23.6l1.4-5.8L3.7 13.9l5.9-.5z"/></svg></span>
+        <span>Get let into the neighbourhood: a guided walk with residents and an invite to the Sunday market breakfast.</span></div>
+      <div class="ambient"><svg class="thr" viewBox="0 0 24 24" fill="none" stroke="#c45a3c" stroke-width="2.4"><path d="M3 5c6 4 12-4 18 0M3 12c6 4 12-4 18 0M3 19c6 4 12-4 18 0"/></svg>Funds the Vida Inclusiva homes nearby</div>
+      <div class="cardfoot">
+        <div class="price"><b>€71</b><span> / night</span></div>
+        <span class="btn terra">Book</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- CARD 3 -->
+  <a class="card paper" href="stay.html" data-star="3">
+    <div class="photo"><img src="https://picsum.photos/seed/poblenourooftop/640/420" alt="Rooftop of a Poblenou cooperative guesthouse"></div>
+    <div class="ribbon"><span class="stars">★★★</span>
+      <span class="verif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>verified</span></div>
+    <div class="body">
+      <div class="name">Casa Teixidora</div>
+      <div class="hood">Poblenou</div>
+      <div class="hook"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.4 5.9.5-4.5 3.9 1.4 5.8L12 20.4 6.8 23.6l1.4-5.8L3.7 13.9l5.9-.5z"/></svg></span>
+        <span>Get let into the neighbourhood: community dinner in a former textile hall and a potter's open studio.</span></div>
+      <div class="ambient"><svg class="thr" viewBox="0 0 24 24" fill="none" stroke="#c45a3c" stroke-width="2.4"><path d="M3 5c6 4 12-4 18 0M3 12c6 4 12-4 18 0M3 19c6 4 12-4 18 0"/></svg>Funds the La 111 homes in Poblenou</div>
+      <div class="cardfoot">
+        <div class="price"><b>€104</b><span> / night</span></div>
+        <span class="btn terra">Book</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- CARD 4 -->
+  <a class="card paper" href="stay.html" data-star="1">
+    <div class="photo"><img src="https://picsum.photos/seed/poblesecroom/640/420" alt="Simple bright room in Poble-sec"></div>
+    <div class="ribbon"><span class="stars">★</span>
+      <span class="verif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>verified</span></div>
+    <div class="body">
+      <div class="name">El Replà de Poble-sec</div>
+      <div class="hood">Poble-sec</div>
+      <div class="hook"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.4 5.9.5-4.5 3.9 1.4 5.8L12 20.4 6.8 23.6l1.4-5.8L3.7 13.9l5.9-.5z"/></svg></span>
+        <span>Get let into the neighbourhood: a vermouth evening with the stairwell and a tip-off for the best menú del dia.</span></div>
+      <div class="ambient"><svg class="thr" viewBox="0 0 24 24" fill="none" stroke="#c45a3c" stroke-width="2.4"><path d="M3 5c6 4 12-4 18 0M3 12c6 4 12-4 18 0M3 19c6 4 12-4 18 0"/></svg>Funds La Corrala, the newest project, in Poble-sec</div>
+      <div class="cardfoot">
+        <div class="price"><b>€58</b><span> / night</span></div>
+        <span class="btn terra">Book</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- CARD 5 -->
+  <a class="card paper" href="stay.html" data-star="2">
+    <div class="photo"><img src="https://picsum.photos/seed/eixampleflat/640/420" alt="Restored modernista flat in the Eixample"></div>
+    <div class="ribbon"><span class="stars">★★</span>
+      <span class="verif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>verified</span></div>
+    <div class="body">
+      <div class="name">Finca Gaudinenca</div>
+      <div class="hood">Dreta de l'Eixample</div>
+      <div class="hook"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.4 5.9.5-4.5 3.9 1.4 5.8L12 20.4 6.8 23.6l1.4-5.8L3.7 13.9l5.9-.5z"/></svg></span>
+        <span>Get let into the neighbourhood: a modernista balcony concert and a residents' ceramics workshop.</span></div>
+      <div class="ambient"><svg class="thr" viewBox="0 0 24 24" fill="none" stroke="#c45a3c" stroke-width="2.4"><path d="M3 5c6 4 12-4 18 0M3 12c6 4 12-4 18 0M3 19c6 4 12-4 18 0"/></svg>Funds the La 111 homes in Poblenou</div>
+      <div class="cardfoot">
+        <div class="price"><b>€88</b><span> / night</span></div>
+        <span class="btn terra">Book</span>
+      </div>
+    </div>
+  </a>
+
+  <div class="empty-note" id="empty">No stays at that rating just yet. Try another star.</div>
+</main>
+
+<p class="disclaimer">Real cooperative housing projects in Barcelona (La 111 / La Dinamo, Vida Inclusiva / Perviure + TEB, La Corrala / Sostre Cívic). Magnitudes shown are illustrative for this design preview.</p>
+
+<footer>
+  <span>Retorn &middot; A booking guide that builds homes &middot; Barcelona</span>
+  <span><a href="index.html">Home</a> &nbsp; <a href="stay.html">A stay</a> &nbsp; <a href="passport.html">My passport</a></span>
+</footer>
+
+<script>
+  const chips=document.querySelectorAll('.chip');
+  const cards=document.querySelectorAll('.card');
+  const empty=document.getElementById('empty');
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    chips.forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    const f=c.dataset.f;let shown=0;
+    cards.forEach(card=>{
+      const ok=(f==='all'||card.dataset.star===f);
+      card.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  }));
+</script>
+</body>
+</html>

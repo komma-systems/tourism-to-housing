@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retorn Â· The Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Source+Sans+3:ital,wght@0,300..700;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4eee2; --paper-deep:#ece3d2; --ink:#211c16; --ink-soft:#5b5347;
+  --rule:#d8cdb6; --rust:#b4471f; --olive:#5b6b3a; --teal:#3f6670; --gold:#c0892d;
+  --serif:"Fraunces",Georgia,serif; --sans:"Source Sans 3",system-ui,sans-serif; --mono:"Spline Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 85% 10%, rgba(63,102,112,.03), transparent 45%);}
+body::before{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");mix-blend-mode:multiply;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+a{color:inherit}
+.masthead{border-bottom:1px solid var(--rule);background:rgba(244,238,226,.82);backdrop-filter:blur(6px);position:sticky;top:0;z-index:50}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.brand .dot{color:var(--rust)}
+.nav{display:flex;gap:30px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+.nav a:hover,.nav a.on{color:var(--rust)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--rust)}
+
+.intro{padding:70px 0 34px}
+.intro h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,6vw,66px);line-height:1;letter-spacing:-.02em;margin:18px 0 18px}
+.intro p{max-width:56ch;color:var(--ink-soft);font-family:var(--serif);font-weight:300;font-size:19px}
+
+.filterbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 0;margin-bottom:46px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.filterbar .lab{color:var(--ink-soft)}
+.chip{border:1px solid var(--rule);background:transparent;color:var(--ink-soft);padding:8px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .18s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip .s{color:var(--gold)}
+.chip.on .s{color:var(--gold)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 30px;padding-bottom:60px}
+.card{display:flex;flex-direction:column;background:var(--paper-deep);border:1px solid var(--rule);transition:transform .25s,box-shadow .25s;text-decoration:none;color:inherit}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(33,28,22,.5)}
+.photo{position:relative;aspect-ratio:4/3;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.02)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,28,22,.28),transparent 34%,transparent 66%,rgba(33,28,22,.22))}
+.photo .star{position:absolute;top:12px;left:12px;z-index:2;font-size:15px;color:var(--gold);letter-spacing:.14em;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.photo .tick{position:absolute;top:12px;right:12px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(63,102,112,.85);padding:4px 8px;display:flex;align-items:center;gap:4px}
+.cbody{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.cbody .name{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.08;margin-bottom:4px}
+.cbody .meta{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between;margin-bottom:16px;padding-bottom:16px;border-bottom:1px dashed var(--rule)}
+.cbody .meta .price{color:var(--ink)}
+.hook{font-size:15px;color:var(--ink);margin-bottom:14px;display:flex;gap:9px;align-items:flex-start}
+.hook .ic{color:var(--olive);flex:none;margin-top:2px}
+.ambient{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--teal);margin-bottom:20px}
+.ambient a{color:var(--teal)}
+.book{margin-top:auto;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);text-align:center;padding:13px;transition:background .2s}
+.card:hover .book{background:var(--rust)}
+
+.foot{padding:52px 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot a{color:var(--ink-soft);text-decoration:none}.foot a:hover{color:var(--rust)}
+.disclaimer{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);text-align:center;padding:10px;letter-spacing:.04em;opacity:.75;border-top:1px solid var(--rule)}
+.hidden{display:none}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.nav{display:none}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="index.html">Retorn<span class="dot">.</span></a>
+    <nav class="nav">
+      <a href="guide.html" class="on">The Guide</a>
+      <a href="index.html#model">How it works</a>
+      <a href="passport.html">My Passport</a>
+    </nav>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <p class="kicker">The Guide · Barcelona</p>
+    <h1>Extraordinary places to stay.</h1>
+    <p>Every stay below is a real place to book and a real home being built. Choose by the kind of trip you want. The star tells you how much housing your host is funding.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="filterbar">
+    <span class="lab">Filter by impact star</span>
+    <button class="chip on" data-f="all">All stays</button>
+    <button class="chip" data-f="1"><span class="s">★</span> Worth a stay</button>
+    <button class="chip" data-f="2"><span class="s">★★</span> Worth a detour</button>
+    <button class="chip" data-f="3"><span class="s">★★★</span> Worth the journey</button>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <a class="card" data-star="3" href="stay.html">
+      <div class="photo">
+        <img src="https://picsum.photos/seed/gracia/640/480" alt="Pensió Cooperativa Gràcia">
+        <span class="star">★★★</span>
+        <span class="tick">✓ On-chain</span>
+      </div>
+      <div class="cbody">
+        <div class="name">Pensió Cooperativa Gràcia</div>
+        <div class="meta"><span>Gràcia</span><span class="price">€128 / night</span></div>
+        <div class="hook"><span class="ic">◆</span><span>Get let into the neighbourhood: a seat at the community table, local events in the plaça.</span></div>
+        <div class="ambient">Funds permanent housing in Poblenou · <a href="stay.html">see proof →</a></div>
+        <div class="book">Book</div>
+      </div>
+    </a>
+
+    <a class="card" data-star="2" href="stay.html">
+      <div class="photo">
+        <img src="https://picsum.photos/seed/trinitat/640/480" alt="Hostal Trinitat">
+        <span class="star">★★</span>
+        <span class="tick">✓ On-chain</span>
+      </div>
+      <div class="cbody">
+        <div class="name">Hostal Trinitat</div>
+        <div class="meta"><span>Trinitat Nova</span><span class="price">€84 / night</span></div>
+        <div class="hook"><span class="ic">◆</span><span>Get let into the neighbourhood: a shared Sunday meal, the local cooperative's open workshop.</span></div>
+        <div class="ambient">Funds inclusive housing in Trinitat Nova · <a href="stay.html">see proof →</a></div>
+        <div class="book">Book</div>
+      </div>
+    </a>
+
+    <a class="card" data-star="1" href="stay.html">
+      <div class="photo">
+        <img src="https://picsum.photos/seed/poblesec/640/480" alt="Casa Corrala">
+        <span class="star">★</span>
+        <span class="tick">✓ On-chain</span>
+      </div>
+      <div class="cbody">
+        <div class="name">Casa Corrala</div>
+        <div class="meta"><span>Poble-sec</span><span class="price">€96 / night</span></div>
+        <div class="hook"><span class="ic">◆</span><span>Get let into the neighbourhood: a wine with the residents' assembly, the Tuesday market round.</span></div>
+        <div class="ambient">Funds new co-op housing in Poble-sec · <a href="stay.html">see proof →</a></div>
+        <div class="book">Book</div>
+      </div>
+    </a>
+
+    <a class="card" data-star="1" href="stay.html">
+      <div class="photo">
+        <img src="https://picsum.photos/seed/raval/640/480" alt="Taller Raval Rooms">
+        <span class="star">★</span>
+        <span class="tick">✓ On-chain</span>
+      </div>
+      <div class="cbody">
+        <div class="name">Taller Raval Rooms</div>
+        <div class="meta"><span>El Raval</span><span class="price">€72 / night</span></div>
+        <div class="hook"><span class="ic">◆</span><span>Get let into the neighbourhood: a printmaking evening, dinner above the old ceramics workshop.</span></div>
+        <div class="ambient">Funds new co-op housing in Poble-sec · <a href="stay.html">see proof →</a></div>
+        <div class="book">Book</div>
+      </div>
+    </a>
+
+    <a class="card" data-star="2" href="stay.html">
+      <div class="photo">
+        <img src="https://picsum.photos/seed/sants/640/480" alt="Mirador de Sants">
+        <span class="star">★★</span>
+        <span class="tick">✓ On-chain</span>
+      </div>
+      <div class="cbody">
+        <div class="name">Mirador de Sants</div>
+        <div class="meta"><span>Sants</span><span class="price">€110 / night</span></div>
+        <div class="hook"><span class="ic">◆</span><span>Get let into the neighbourhood: the rooftop supper club, the neighbourhood's own festa major.</span></div>
+        <div class="ambient">Funds inclusive housing in Trinitat Nova · <a href="stay.html">see proof →</a></div>
+        <div class="book">Book</div>
+      </div>
+    </a>
+
+    <a class="card" data-star="3" href="stay.html">
+      <div class="photo">
+        <img src="https://picsum.photos/seed/poblenou/640/480" alt="La Fàbrica Poblenou">
+        <span class="star">★★★</span>
+        <span class="tick">✓ On-chain</span>
+      </div>
+      <div class="cbody">
+        <div class="name">La Fàbrica Poblenou</div>
+        <div class="meta"><span>Poblenou</span><span class="price">€142 / night</span></div>
+        <div class="hook"><span class="ic">◆</span><span>Get let into the neighbourhood: breakfast with the makers' collective, a seat at the long table.</span></div>
+        <div class="ambient">Funds permanent housing in Poblenou · <a href="stay.html">see proof →</a></div>
+        <div class="book">Book</div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<p class="disclaimer">Real projects, magnitudes illustrative.</p>
+<footer class="foot">
+  <div class="wrap">
+    <span>Retorn · Barcelona</span>
+    <span><a href="index.html">Home</a> · <a href="passport.html">Passport</a></span>
+    <span>Fund verified on-chain ✓</span>
+  </div>
+</footer>
+
+<script>
+  const chips=document.querySelectorAll('.chip');
+  const cards=document.querySelectorAll('#grid .card');
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    chips.forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');
+    const f=c.dataset.f;
+    cards.forEach(card=>{
+      card.classList.toggle('hidden', f!=='all' && card.dataset.star!==f);
+    });
+  }));
+</script>
+</body>
+</html>

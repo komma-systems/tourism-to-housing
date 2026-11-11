@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retorn Â· Stay somewhere that leaves a home behind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ead9;
+  --paper-2:#ede0c8;
+  --paper-dark:#e6d6ba;
+  --ink:#352c22;
+  --ink-soft:#5c5041;
+  --terracotta:#bd5b3d;
+  --terracotta-deep:#9b4529;
+  --olive:#6c7a4a;
+  --olive-deep:#4f5c34;
+  --ochre:#c98a2b;
+  --marigold:#f2b61e;
+  --thread:#c45a3c;
+  --card:#f8f1e2;
+  --shadow:rgba(63,48,30,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito Sans',sans-serif;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(201,138,43,0.07), transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(108,122,74,0.08), transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  line-height:1.6;
+  overflow-x:hidden;
+}
+h1,h2,h3,.display{font-family:'Fraunces',serif;font-weight:600;line-height:1.05;letter-spacing:-0.01em}
+a{color:inherit}
+
+/* paper texture utility */
+.paper{
+  background-color:var(--card);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)' opacity='0.06'/%3E%3C/svg%3E");
+}
+/* deckle / torn edge */
+.deckle{
+  --mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='40' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H600 V22 Q585,30 570,24 T540,26 T510,22 T480,28 T450,24 T420,30 T390,23 T360,27 T330,22 T300,29 T270,24 T240,28 T210,23 T180,27 T150,22 T120,29 T90,24 T60,28 T30,23 T0,27 Z' fill='%23000'/%3E%3C/svg%3E");
+}
+
+/* nav */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px clamp(20px,5vw,64px);
+  position:sticky;top:0;z-index:50;
+  background:rgba(243,234,217,0.82);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(53,44,34,0.08);
+}
+.brand{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;letter-spacing:-0.02em;display:flex;align-items:center;gap:10px}
+.brand .dot{width:12px;height:14px;background:var(--terracotta);display:inline-block;
+  clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%);transform:rotate(-4deg)}
+.navlinks{display:flex;gap:28px;align-items:center;font-weight:600;font-size:.95rem}
+.navlinks a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+.navlinks a:hover{color:var(--terracotta)}
+.btn{
+  font-family:'Nunito Sans',sans-serif;font-weight:700;
+  background:var(--marigold);color:var(--ink);
+  border:none;padding:12px 24px;border-radius:2px 14px 4px 16px/16px 4px 14px 2px;
+  box-shadow:3px 4px 0 rgba(155,69,41,0.25);cursor:pointer;text-decoration:none;
+  display:inline-block;transition:transform .15s, box-shadow .15s;
+  font-size:1rem;
+}
+.btn:hover{transform:translate(-1px,-2px);box-shadow:4px 6px 0 rgba(155,69,41,0.3)}
+.btn.terra{background:var(--terracotta);color:var(--paper)}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,110px) clamp(20px,5vw,64px) 60px;max-width:1200px;margin:0 auto;position:relative}
+.eyebrow{font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:var(--terracotta-deep);margin-bottom:22px}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);max-width:14ch;margin-bottom:10px}
+.hero h1 .cut{color:var(--terracotta);position:relative}
+.alt-head{font-style:italic;color:var(--ink-soft);font-family:'Fraunces',serif;font-size:1.05rem;margin:18px 0 30px;max-width:46ch}
+.hero-lead{font-size:1.2rem;max-width:44ch;color:var(--ink-soft);margin-bottom:34px}
+.hero-cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero-note{font-size:.9rem;color:var(--ink-soft)}
+
+/* floating paper stars */
+.float{position:absolute;opacity:.9;animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+
+/* cut paper star */
+.pstar{filter:drop-shadow(2px 3px 2px var(--shadow))}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}.d4{animation-delay:.46s}.d5{animation-delay:.6s}
+
+/* two paths */
+.paths{max-width:1160px;margin:30px auto;padding:0 clamp(20px,5vw,64px)}
+.paths-head{text-align:center;margin-bottom:46px}
+.paths-head h2{font-size:clamp(2rem,4.5vw,3rem)}
+.paths-head p{color:var(--ink-soft);max-width:40ch;margin:14px auto 0}
+.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+@media(max-width:800px){.path-grid{grid-template-columns:1fr}}
+.path{
+  padding:38px 34px 34px;border-radius:4px 20px 6px 18px/18px 6px 20px 4px;
+  position:relative;box-shadow:6px 10px 24px var(--shadow);
+  transform:rotate(-.6deg);
+}
+.path.good{transform:rotate(.7deg)}
+.path h3{font-size:1.5rem;margin-bottom:6px}
+.path .tag{font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;display:inline-block}
+.path.usual{background:#e7ddcb}
+.path.usual .tag{color:var(--terracotta-deep)}
+.path.good{background:var(--card);background-image:linear-gradient(135deg,rgba(242,182,30,.1),transparent 60%)}
+.path.good .tag{color:var(--olive-deep)}
+.path ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.path li{display:flex;gap:12px;align-items:flex-start;font-size:1.02rem}
+.path li .mark{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:2px}
+.path.usual .mark{background:#d9bca8;color:var(--terracotta-deep)}
+.path.good .mark{background:var(--olive);color:var(--paper)}
+.stat{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem}
+.path .foot{margin-top:24px;padding-top:18px;border-top:1px dashed rgba(53,44,34,.25);font-style:italic;color:var(--ink-soft);font-family:'Fraunces',serif}
+
+/* thread section */
+.thread-sec{max-width:1000px;margin:90px auto 40px;padding:0 clamp(20px,5vw,64px);text-align:center}
+.thread-sec h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}
+.thread-sec p{color:var(--ink-soft);max-width:48ch;margin:0 auto 10px}
+
+/* how row */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1100px;margin:50px auto 0;padding:0 clamp(20px,5vw,64px)}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+.how .step{padding:28px 24px;border-radius:6px 16px 6px 16px/16px 6px 16px 6px;box-shadow:4px 7px 18px var(--shadow)}
+.how .num{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--terracotta);line-height:1}
+.how h4{font-family:'Fraunces',serif;font-size:1.25rem;margin:10px 0 6px}
+.how p{color:var(--ink-soft);font-size:.98rem}
+
+/* cta band */
+.band{max-width:1000px;margin:90px auto;padding:56px clamp(24px,5vw,60px);text-align:center;border-radius:8px 26px 8px 26px/26px 8px 26px 8px;box-shadow:8px 14px 30px var(--shadow);background-image:linear-gradient(140deg,var(--card),var(--paper-2))}
+.band h2{font-size:clamp(2rem,4.5vw,3.2rem);max-width:18ch;margin:0 auto 14px}
+.band p{color:var(--ink-soft);max-width:44ch;margin:0 auto 28px;font-size:1.1rem}
+
+footer{padding:48px clamp(20px,5vw,64px);border-top:1px solid rgba(53,44,34,.1);color:var(--ink-soft);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;max-width:1200px;margin:0 auto}
+footer a{text-decoration:none;color:var(--terracotta-deep);font-weight:600}
+.disclaimer{font-size:.82rem;color:var(--ink-soft);opacity:.85;text-align:center;max-width:52ch;margin:0 auto;padding:0 20px 50px}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="brand"><span class="dot"></span>Retorn</a>
+  <div class="navlinks">
+    <a href="guide.html">The guide</a>
+    <a href="stay.html">A stay</a>
+    <a href="passport.html">My passport</a>
+    <a href="guide.html" class="btn">Book a stay</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <!-- floating cut-paper stars -->
+  <svg class="float pstar" style="--r:-12deg;top:40px;right:6%;width:60px" width="60" height="60" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#f2b61e"/>
+  </svg>
+  <svg class="float pstar" style="--r:18deg;top:220px;right:16%;width:38px;animation-delay:1.2s" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/>
+  </svg>
+
+  <p class="eyebrow reveal d1">A booking guide that builds homes</p>
+  <h1 class="reveal d2">Stay somewhere that <span class="cut">leaves a home behind</span>.</h1>
+  <p class="alt-head reveal d2">(A plainer way to say it: every night you book here funds permanent cooperative housing in Barcelona.)</p>
+  <p class="hero-lead reveal d3">You book an extraordinary place to stay. Your money flows into a real, permanent home for someone in the city. You get welcomed into the neighbourhood while you are here. You give up nothing.</p>
+  <div class="hero-cta reveal d4">
+    <a href="guide.html" class="btn terra">Open the guide</a>
+    <span class="hero-note">Four cooperative stays. Three homes being built.</span>
+  </div>
+</section>
+
+<!-- Thread motif: value flowing from stay into a house -->
+<section class="thread-sec">
+  <svg width="100%" height="200" viewBox="0 0 900 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="max-width:820px;filter:drop-shadow(1px 3px 2px rgba(63,48,30,.15))">
+    <!-- traveller / stay node -->
+    <g transform="translate(70,100)">
+      <circle r="34" fill="#f2b61e"/>
+      <circle r="34" fill="none" stroke="#9b4529" stroke-width="2" stroke-dasharray="3 5" opacity=".5"/>
+      <text x="0" y="6" text-anchor="middle" font-family="Fraunces,serif" font-size="15" font-weight="600" fill="#352c22">stay</text>
+    </g>
+    <!-- braided thread -->
+    <path d="M110 100 C 260 40, 320 160, 470 100 C 600 48, 660 150, 760 100"
+      fill="none" stroke="#c45a3c" stroke-width="7" stroke-linecap="round"/>
+    <path d="M110 100 C 260 40, 320 160, 470 100 C 600 48, 660 150, 760 100"
+      fill="none" stroke="#6c7a4a" stroke-width="7" stroke-linecap="round" stroke-dasharray="10 14" opacity=".8"/>
+    <path d="M110 100 C 260 40, 320 160, 470 100 C 600 48, 660 150, 760 100"
+      fill="none" stroke="#c98a2b" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 20" opacity=".9"/>
+    <!-- knot -->
+    <circle cx="760" cy="100" r="9" fill="#9b4529"/>
+    <!-- cut-paper house -->
+    <g transform="translate(790,62)">
+      <path d="M0 30 L38 0 L76 30 L76 76 L0 76 Z" fill="#bd5b3d"/>
+      <path d="M0 30 L38 0 L76 30 Z" fill="#9b4529"/>
+      <rect x="28" y="44" width="20" height="32" fill="#f3ead9"/>
+      <rect x="10" y="40" width="12" height="12" fill="#f2b61e"/>
+    </g>
+  </svg>
+  <h2>A thread that knots into a home.</h2>
+  <p>Think of your stay as one end of a braided thread. It runs across the city and ties itself into bricks: a flat that someone gets to keep, at a rent that does not move with the market.</p>
+</section>
+
+<!-- TWO PATHS -->
+<section class="paths">
+  <div class="paths-head">
+    <h2>Two ways to spend a night in Barcelona.</h2>
+    <p>Same city, same budget. Very different thing left behind.</p>
+  </div>
+  <div class="path-grid">
+    <div class="path usual paper">
+      <span class="tag">The usual booking</span>
+      <h3>A home, rented out by the night.</h3>
+      <ul>
+        <li><span class="mark">×</span><span>A flat that was once a family's home, turned over to short stays.</span></li>
+        <li><span class="mark">×</span><span>Neighbours priced out, one lease at a time. <span class="stat">Rents up 68%, wages up 3.4%.</span></span></li>
+        <li><span class="mark">×</span><span>Graffiti on the corner that reads <em>"tourists go home".</em></span></li>
+        <li><span class="mark">×</span><span>You leave. The street is a little emptier than before.</span></li>
+      </ul>
+      <p class="foot">You had a nice time. The neighbourhood paid for it.</p>
+    </div>
+    <div class="path good paper">
+      <span class="tag">A stay with Retorn</span>
+      <h3>A home, built while you sleep in another.</h3>
+      <ul>
+        <li><span class="mark">✓</span><span>Your night funds a permanent cooperative home that no one can flip.</span></li>
+        <li><span class="mark">✓</span><span>The money is visible on-chain, tied to a real building with a real address.</span></li>
+        <li><span class="mark">✓</span><span>You are welcomed in: a neighbourhood table, a local event, a shared dinner.</span></li>
+        <li><span class="mark">✓</span><span>You leave. A family moves in. The street is a little fuller.</span></li>
+      </ul>
+      <p class="foot">You had a warmer time. The neighbourhood got a home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how">
+  <div class="step paper reveal d1">
+    <div class="num">1</div>
+    <h4>Book a stay</h4>
+    <p>Choose from cooperative and boutique places picked for how much housing they fund.</p>
+  </div>
+  <div class="step paper reveal d2">
+    <div class="num">2</div>
+    <h4>A home gets funded</h4>
+    <p>Your payment flows into a transparent on-chain fund tied to a named Barcelona project.</p>
+  </div>
+  <div class="step paper reveal d3">
+    <div class="num">3</div>
+    <h4>You get let in</h4>
+    <p>Earn membership points and unlock hospitality that money cannot usually buy.</p>
+  </div>
+</section>
+
+<!-- BAND -->
+<section class="band paper">
+  <h2>You give up nothing. A home gets built.</h2>
+  <p>And your trip gets warmer in the bargain. Open the guide and find the place you want to wake up in.</p>
+  <a href="guide.html" class="btn terra">Browse the stays</a>
+</section>
+
+<p class="disclaimer">These are real cooperative housing projects in Barcelona. Figures shown across this guide are illustrative magnitudes for a design preview and are not live totals.</p>
+
+<footer>
+  <span>Retorn &middot; A booking guide that builds homes &middot; Barcelona</span>
+  <span><a href="guide.html">The guide</a> &nbsp; <a href="stay.html">A stay</a> &nbsp; <a href="passport.html">My passport</a></span>
+</footer>
+</body>
+</html>

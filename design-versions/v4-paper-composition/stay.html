@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retorn · Pensió Cooperativa Gràcia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2e8d4;--paper-2:#ebdcc1;--paper-3:#e3d1ae;--kraft:#d8bd8f;--card:#f9f2e3;--card-2:#f4ead6;
+  --ink:#332a1f;--ink-soft:#5c5041;--ink-faint:#8a7c66;
+  --terracotta:#bd5b3d;--terracotta-deep:#9b4529;--olive:#6c7a4a;--olive-deep:#4f5c34;
+  --ochre:#c98a2b;--marigold:#f3ba1c;--thread:#c45a3c;
+  --sh1:rgba(63,48,30,.10);--sh2:rgba(63,48,30,.20);--sh3:rgba(63,48,30,.28);
+  --serif:'Fraunces',Georgia,serif;--sans:'Nunito Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background-color:var(--paper);line-height:1.62;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 12% 8%,rgba(201,138,43,.10),transparent 42%),radial-gradient(circle at 92% 70%,rgba(108,122,74,.10),transparent 46%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em}
+a{color:inherit}
+.paper{background-color:var(--card);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)' opacity='0.05'/%3E%3C/svg%3E")}
+.lift{box-shadow:5px 9px 22px var(--sh2)}
+.lift-lg{box-shadow:9px 16px 34px var(--sh3)}
+
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px clamp(18px,5vw,56px);position:sticky;top:0;z-index:60;background:rgba(242,232,212,.86);backdrop-filter:blur(8px);border-bottom:1px solid rgba(53,44,34,.09)}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-.02em;display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand .mark{width:20px;height:22px;filter:drop-shadow(1px 2px 1px var(--sh2))}
+.navlinks{display:flex;gap:26px;align-items:center;font-weight:700;font-size:.92rem}
+.navlinks a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+.navlinks a:hover,.navlinks a.active{color:var(--terracotta)}
+.btn{font-family:var(--sans);font-weight:800;background:var(--marigold);color:var(--ink);border:none;padding:12px 24px;border-radius:3px 15px 4px 16px/16px 4px 15px 3px;box-shadow:3px 4px 0 rgba(155,69,41,.28);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s;font-size:.98rem}
+.btn:hover{transform:translate(-1px,-2px);box-shadow:4px 6px 0 rgba(155,69,41,.34)}
+.btn.terra{background:var(--terracotta);color:var(--paper)}
+@media(max-width:620px){.navlinks a:not(.btn){display:none}}
+
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(28px,5vw,48px) clamp(18px,5vw,56px) 0}
+.crumb{font-weight:700;font-size:.82rem;color:var(--ink-soft);margin-bottom:18px}
+.crumb a{text-decoration:none;color:var(--terracotta-deep)}
+
+/* hero: collage + title scrap */
+.stayhero{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,4vw,42px);align-items:center;margin-bottom:46px}
+@media(max-width:820px){.stayhero{grid-template-columns:1fr}}
+.herocard{position:relative;border-radius:6px 20px 6px 20px/20px 6px 20px 6px;overflow:hidden;background:var(--card)}
+.herocard svg{display:block;width:100%;height:auto}
+.heroribbon{position:absolute;top:16px;left:16px;background:var(--card);padding:8px 14px;border-radius:3px 12px 3px 12px/12px 3px 12px 3px;box-shadow:2px 3px 8px var(--sh2);display:flex;gap:9px;align-items:center;transform:rotate(-2deg)}
+.heroribbon .pstar svg{width:17px;height:17px}
+.heroribbon .lab{font-weight:800;font-size:.72rem;letter-spacing:.04em;color:var(--ink-soft)}
+.eyebrow{font-weight:800;letter-spacing:.17em;text-transform:uppercase;font-size:.74rem;color:var(--terracotta-deep);margin-bottom:12px}
+.staytitle h1{font-size:clamp(2.1rem,5vw,3.2rem);margin-bottom:6px}
+.staytitle .meta{color:var(--ink-soft);font-size:1.04rem;margin-bottom:18px}
+.staytitle .price{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin-bottom:6px}
+.staytitle .price span{font-size:.92rem;color:var(--ink-soft);font-family:var(--sans)}
+.pstar{display:inline-flex;gap:2px}
+.pstar svg{filter:drop-shadow(1px 1px 0 rgba(155,69,41,.3))}
+.starline{display:flex;gap:9px;align-items:center;margin:4px 0 20px;font-weight:700;color:var(--olive-deep);font-size:.92rem}
+.starline .pstar svg{width:18px;height:18px}
+.starline .vtick{display:inline-flex;gap:4px;align-items:center}
+.starline .vtick svg{width:14px;height:14px}
+.staytitle .btn{margin-top:6px}
+
+/* progress panel */
+.progress-sec{position:relative;padding:34px clamp(22px,4vw,40px);border-radius:8px 24px 8px 24px/24px 8px 24px 8px;background-image:linear-gradient(140deg,var(--card),var(--paper-2));margin-bottom:46px;overflow:hidden}
+.progress-sec .tag{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;color:var(--terracotta-deep);margin-bottom:10px}
+.progress-sec h2{font-size:clamp(1.5rem,3.2vw,2.1rem);max-width:20ch;margin-bottom:6px}
+.progress-sec .sub{color:var(--ink-soft);max-width:48ch;margin-bottom:22px}
+.bar-wrap{max-width:640px}
+.bar-nums{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.bar-nums .count{font-family:var(--serif);font-weight:600;font-size:1.3rem}
+.bar-nums .count b{color:var(--terracotta-deep)}
+.bar-nums .pct{font-weight:800;color:var(--olive-deep);font-size:.92rem}
+.bar{height:20px;background:var(--paper-3);border-radius:10px;overflow:hidden;box-shadow:inset 1px 2px 4px rgba(63,48,30,.16);position:relative}
+.bar .fill{height:100%;width:62%;background:linear-gradient(90deg,var(--olive),var(--ochre));border-radius:10px;position:relative}
+.bar .fill::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 6px,transparent 6px 12px)}
+.verify-row{display:flex;gap:16px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.verify-link{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:.86rem;color:var(--olive-deep);text-decoration:none;background:var(--card);padding:8px 15px;border-radius:3px 12px 3px 12px/12px 3px 12px 3px;box-shadow:2px 3px 7px var(--sh1);transition:transform .15s}
+.verify-link:hover{transform:translate(-1px,-2px)}
+.verify-link svg{width:15px;height:15px}
+.return-note{font-size:.8rem;color:var(--ink-faint)}
+
+/* two-col content */
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,46px);margin-bottom:40px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.block{margin-bottom:34px}
+.block h3{font-size:1.5rem;margin-bottom:12px}
+.block p{color:var(--ink-soft);margin-bottom:12px}
+.belong{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.belong li{display:flex;gap:12px;align-items:flex-start}
+.belong .ic{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--marigold);display:grid;place-items:center;margin-top:1px;box-shadow:1px 2px 3px var(--sh1)}
+.belong .ic svg{width:14px;height:14px}
+.unlocks{padding:26px 24px;border-radius:6px 18px 6px 18px/18px 6px 18px 6px;background-image:linear-gradient(135deg,rgba(243,186,28,.16),transparent 65%)}
+.unlocks h4{font-size:1.2rem;margin-bottom:10px}
+.unlocks ul{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:.98rem}
+.unlocks li{display:flex;gap:10px;align-items:flex-start}
+.unlocks li .d{color:var(--terracotta);margin-top:.15em}
+.unlocks .foot{margin-top:16px;font-size:.84rem;color:var(--ink-faint);font-style:italic;font-family:var(--serif)}
+
+/* host story */
+.host{position:relative;padding:34px clamp(22px,4vw,38px);border-radius:8px 24px 8px 24px/24px 8px 24px 8px;margin-bottom:46px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}
+@media(max-width:620px){.host{grid-template-columns:1fr}}
+.host .portrait{width:120px;height:120px;border-radius:50%;overflow:hidden;box-shadow:3px 5px 12px var(--sh2);transform:rotate(-3deg)}
+.host .portrait svg{width:100%;height:100%}
+.host .tag{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;color:var(--olive-deep);margin-bottom:8px}
+.host h3{font-size:1.45rem;margin-bottom:10px}
+.host p{color:var(--ink-soft);margin-bottom:12px}
+.host .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:1.05rem}
+
+.cta-foot{text-align:center;margin:30px 0 46px}
+.disclaimer{font-size:.82rem;color:var(--ink-soft);opacity:.85;text-align:center;max-width:58ch;margin:0 auto;padding:0 20px 46px}
+footer{padding:46px clamp(18px,5vw,56px);border-top:1px solid rgba(53,44,34,.1);color:var(--ink-soft);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:1120px;margin:0 auto}
+footer a{text-decoration:none;color:var(--terracotta-deep);font-weight:700}
+.sep{color:var(--terracotta);padding:0 .35em}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="brand">
+    <svg class="mark" viewBox="0 0 24 26" aria-hidden="true"><path d="M2 11L12 2l10 9v13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" fill="#bd5b3d"/><path d="M2 11L12 2l10 9z" fill="#9b4529"/><rect x="9" y="15" width="6" height="9" fill="#f2e8d4"/><rect x="4.5" y="13.5" width="4" height="4" fill="#f3ba1c"/></svg>
+    Retorn
+  </a>
+  <div class="navlinks">
+    <a href="guide.html">The guide</a>
+    <a href="stay.html" class="active">A stay</a>
+    <a href="passport.html">My passport</a>
+    <a href="passport.html" class="btn">Book a stay</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <p class="crumb"><a href="guide.html">The guide</a> <span class="sep">·</span> Vila de Gràcia <span class="sep">·</span> Pensió Cooperativa Gràcia</p>
+
+  <section class="stayhero">
+    <div class="herocard lift-lg">
+      <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice" aria-label="Cut-paper courtyard of the Gràcia cooperative pension">
+        <rect width="560" height="360" fill="#ebdcc1"/>
+        <circle cx="448" cy="88" r="54" fill="#f3ba1c"/>
+        <circle cx="448" cy="88" r="54" fill="none" stroke="#c98a2b" stroke-width="3" stroke-dasharray="4 8" opacity=".5"/>
+        <path d="M0 232 Q160 180 320 214 T560 198 L560 360 L0 360 Z" fill="#6c7a4a"/>
+        <rect x="40" y="96" width="104" height="264" fill="#bd5b3d"/>
+        <rect x="144" y="132" width="88" height="228" fill="#9b4529"/>
+        <rect x="232" y="72" width="112" height="288" fill="#d8bd8f"/>
+        <rect x="344" y="150" width="84" height="210" fill="#bd5b3d"/>
+        <!-- windows -->
+        <rect x="62" y="122" width="22" height="26" fill="#f9f2e3"/><rect x="98" y="122" width="22" height="26" fill="#f3ba1c"/>
+        <rect x="62" y="172" width="22" height="26" fill="#f3ba1c"/><rect x="98" y="172" width="22" height="26" fill="#f9f2e3"/>
+        <rect x="258" y="106" width="26" height="30" fill="#f9f2e3"/><rect x="296" y="106" width="26" height="30" fill="#f3ba1c"/>
+        <rect x="258" y="156" width="26" height="30" fill="#f3ba1c"/><rect x="296" y="156" width="26" height="30" fill="#f9f2e3"/>
+        <!-- courtyard tree -->
+        <path d="M200 280 l14 0 0 80 -14 0 z" fill="#4f5c34"/>
+        <circle cx="207" cy="268" r="34" fill="#6c7a4a"/>
+        <circle cx="236" cy="286" r="24" fill="#4f5c34"/>
+        <!-- strung bunting / thread -->
+        <path d="M40 90 C 180 150 360 60 520 110" fill="none" stroke="#c45a3c" stroke-width="4" stroke-dasharray="2 12" opacity=".7"/>
+      </svg>
+      <div class="heroribbon">
+        <span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span>
+        <span class="lab">Worth the journey</span>
+      </div>
+    </div>
+    <div class="staytitle">
+      <p class="eyebrow">A stay</p>
+      <h1>Pensió Cooperativa Gràcia</h1>
+      <p class="meta">Vila de Gràcia, Barcelona · a restored corner building run as a co-op</p>
+      <div class="starline">
+        <span class="pstar"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg><svg viewBox="0 0 24 24"><path d="M12 1l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 8.2l7.1-.6z" fill="#bd5b3d"/></svg></span>
+        Worth the journey
+        <span class="vtick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>verified on-chain</span>
+      </div>
+      <p class="price">€96 <span>/ night</span></p>
+      <a href="passport.html" class="btn terra">Book this stay</a>
+    </div>
+  </section>
+
+  <!-- progress bar panel -->
+  <section class="progress-sec lift-lg">
+    <p class="tag">The home this stay funds</p>
+    <h2>18 of 29 homes funded in La 111, Poblenou.</h2>
+    <p class="sub">La Dinamo's cooperative block on Carrer de Pere IV. Every night you book here adds to the fund that is finishing the eleven homes still to go.</p>
+    <div class="bar-wrap">
+      <div class="bar-nums">
+        <span class="count"><b>18</b> of 29 homes</span>
+        <span class="pct">62% funded</span>
+      </div>
+      <div class="bar"><div class="fill"></div></div>
+      <div class="verify-row">
+        <a class="verify-link" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          Verify on-chain
+        </a>
+        <span class="return-note">Hosts take a concessionary 2.5% return on the capital they commit.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- belonging + unlocks -->
+  <div class="cols">
+    <div>
+      <div class="block">
+        <h3>What you are let into</h3>
+        <p>You are not booking a lockbox. From the day you arrive you are treated as a guest of the cooperative, with a place at the table and an open door into the life of the barri.</p>
+        <ul class="belong">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#332a1f" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>The Thursday supper club.</b> A long shared table on the ground floor, cooked in turns by residents, a seat always kept for guests.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#332a1f" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>The festa major.</b> If you are in town in August, you get walked into Gràcia's decorated streets by people who built the floats.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#332a1f" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>The morning market round.</b> A standing invitation to the Mercat de la Llibertat with a resident who knows every stall.</span></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h3>The host story</h3>
+        <p>The pensió sits in a building the cooperative bought back from a holiday-let operator in 2021. Fifteen households run it between them, and the guest rooms on the top two floors pay into the housing fund down the road.</p>
+      </div>
+    </div>
+    <aside>
+      <div class="unlocks paper lift">
+        <h4>What the passport unlocks</h4>
+        <ul>
+          <li><span class="d">◆</span><span>Membership points for every night, counting toward resident-friend status.</span></li>
+          <li><span class="d">◆</span><span>A handmade stamp for your passport the moment the booking confirms.</span></li>
+          <li><span class="d">◆</span><span>First claim on the community dinner in Poblenou once La 111 opens.</span></li>
+        </ul>
+        <p class="foot">Points are not money and cannot be cashed out. They open doors into local life.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- host portrait story block -->
+  <section class="host paper lift-lg">
+    <div class="portrait">
+      <svg viewBox="0 0 120 120" aria-label="Cut-paper portrait of the host">
+        <rect width="120" height="120" fill="#e3d1ae"/>
+        <circle cx="60" cy="48" r="26" fill="#c98a2b"/>
+        <path d="M34 48 a26 26 0 0 1 52 0 q-26 -14 -52 0z" fill="#9b4529"/>
+        <path d="M24 120 q0 -34 36 -34 t36 34 z" fill="#6c7a4a"/>
+        <circle cx="52" cy="48" r="3" fill="#332a1f"/><circle cx="68" cy="48" r="3" fill="#332a1f"/>
+        <path d="M52 58 q8 6 16 0" fill="none" stroke="#332a1f" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <p class="tag">Your host</p>
+      <h3>Montse and the fifteen households of the building.</h3>
+      <p>"People used to come, take a photo of the tiles, and leave. Now they stay for supper and ask how the block down the road is coming along. That is a different kind of guest, and it is a different kind of street."</p>
+      <p>"We put our room income into La 111 because the people who clean and cook and fix this building deserve to keep living in the neighbourhood they hold together."</p>
+      <p class="sig">Montse, on behalf of the Pensió Cooperativa Gràcia</p>
+    </div>
+  </section>
+
+  <div class="cta-foot">
+    <a href="passport.html" class="btn terra">Book this stay and start your passport</a>
+  </div>
+
+  <p class="disclaimer">La 111 is a real cooperative housing project by La Dinamo in Poblenou, Barcelona. The funding magnitudes shown are illustrative for this design preview and are not live totals.</p>
+</div>
+
+<footer>
+  <span>Retorn <span class="sep">·</span> A booking guide that builds homes <span class="sep">·</span> Barcelona</span>
+  <span><a href="index.html">Home</a> &nbsp; <a href="guide.html">The guide</a> &nbsp; <a href="passport.html">My passport</a></span>
+</footer>
+</body>
+</html>

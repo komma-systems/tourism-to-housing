@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retorn Â· My Passport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Source+Sans+3:ital,wght@0,300..700;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4eee2; --paper-deep:#ece3d2; --ink:#211c16; --ink-soft:#5b5347;
+  --rule:#d8cdb6; --rust:#b4471f; --olive:#5b6b3a; --teal:#3f6670; --gold:#c0892d;
+  --serif:"Fraunces",Georgia,serif; --sans:"Source Sans 3",system-ui,sans-serif; --mono:"Spline Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");mix-blend-mode:multiply;}
+.wrap{max-width:1000px;margin:0 auto;padding:0 32px}
+a{color:inherit}
+.masthead{border-bottom:1px solid var(--rule);background:rgba(244,238,226,.82);backdrop-filter:blur(6px);position:sticky;top:0;z-index:50}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;max-width:1120px}
+.brand{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.brand .dot{color:var(--rust)}
+.nav{display:flex;gap:30px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--ink-soft);transition:color .2s}.nav a:hover,.nav a.on{color:var(--rust)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.intro{padding:62px 0 20px;text-align:center}
+.intro h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,6vw,64px);line-height:1;letter-spacing:-.02em;margin-top:14px}
+.intro p{color:var(--ink-soft);max-width:48ch;margin:14px auto 0}
+
+/* passport booklet */
+.booklet{margin:38px 0 20px;border:1px solid var(--ink);background:
+  linear-gradient(135deg, #2a3a3c, #223034);color:#efe7d6;position:relative;overflow:hidden;
+  box-shadow:0 26px 60px -30px rgba(33,28,22,.7)}
+.booklet::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+.bk-top{display:flex;justify-content:space-between;align-items:flex-start;padding:30px 34px 22px;border-bottom:1px solid rgba(239,231,214,.22)}
+.bk-top .l .t{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.bk-top .l h2{font-family:var(--serif);font-weight:300;font-size:32px;margin-top:8px}
+.bk-top .l .who{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:rgba(239,231,214,.72);margin-top:4px}
+.bk-top .seal{width:76px;height:76px;border:2px solid var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-align:center;text-transform:uppercase}
+.bk-top .seal b{font-family:var(--serif);font-size:22px;font-weight:500}
+.bk-stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgba(239,231,214,.22)}
+.bk-stats div{padding:22px 34px;border-right:1px solid rgba(239,231,214,.22)}
+.bk-stats div:last-child{border-right:none}
+.bk-stats .num{font-family:var(--serif);font-weight:300;font-size:34px;color:#fff}
+.bk-stats .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(239,231,214,.7);margin-top:4px}
+.bk-stamps{padding:26px 34px 32px}
+.bk-stamps .cap{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.stampgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stamp{aspect-ratio:1;border:1.5px dashed rgba(239,231,214,.5);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;transform:rotate(-4deg);color:rgba(239,231,214,.9)}
+.stamp:nth-child(even){transform:rotate(3deg)}
+.stamp .g{font-size:26px;color:var(--gold)}
+.stamp .n{font-family:var(--serif);font-size:13px;margin-top:6px;line-height:1.1}
+.stamp .d{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:rgba(239,231,214,.55);margin-top:4px;text-transform:uppercase}
+.stamp.empty{border-style:dotted;opacity:.4;transform:none}
+.stamp.empty .n{color:rgba(239,231,214,.5)}
+
+/* perks */
+.perks{padding:24px 0 72px}
+.perks h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:6px}
+.perks .sub{color:var(--ink-soft);margin-bottom:24px}
+.perk{display:flex;gap:20px;align-items:center;border:1px solid var(--rule);background:var(--paper-deep);padding:20px 22px;margin-bottom:14px}
+.perk .ico{width:54px;height:54px;flex:none;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--paper)}
+.perk .body{flex:1}
+.perk .body b{font-family:var(--serif);font-size:19px;font-weight:500;display:block}
+.perk .body span{font-size:14.5px;color:var(--ink-soft)}
+.perk .state{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border:1px solid}
+.perk.locked{opacity:.82}
+.perk.locked .ico{color:var(--ink-soft)}
+.perk.locked .state{color:var(--rust);border-color:var(--rust)}
+.perk.open .ico{color:var(--olive);border-color:var(--olive)}
+.perk.open .state{color:var(--olive);border-color:var(--olive)}
+.unlock-note{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--teal);margin-top:4px}
+.cta{text-align:center;margin-top:30px}
+.btn{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--paper);padding:16px 36px;transition:background .2s}
+.btn:hover{background:var(--rust)}
+
+.foot{padding:52px 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase;border-top:1px solid var(--rule)}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;max-width:1120px}
+.foot a{color:var(--ink-soft);text-decoration:none}.foot a:hover{color:var(--rust)}
+.disclaimer{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);text-align:center;padding:12px;letter-spacing:.04em;opacity:.75}
+@media(max-width:720px){.stampgrid{grid-template-columns:repeat(3,1fr)}.bk-stats{grid-template-columns:1fr;}.bk-stats div{border-right:none;border-bottom:1px solid rgba(239,231,214,.2)}.nav{display:none}.perk{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="index.html">Retorn<span class="dot">.</span></a>
+    <nav class="nav">
+      <a href="guide.html">The Guide</a>
+      <a href="index.html#model">How it works</a>
+      <a href="passport.html" class="on">My Passport</a>
+    </nav>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <p class="kicker">Membership</p>
+    <h1>My Passport</h1>
+    <p>Every stay earns points and a stamp. Points unlock a side of the city that money cannot book: tables, festes, and a seat among the people who live there.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="booklet">
+    <div class="bk-top">
+      <div class="l">
+        <div class="t">Retorn · Member Passport</div>
+        <h2>Clara G.</h2>
+        <div class="who">Member since 2026 · Barcelona circuit</div>
+      </div>
+      <div class="seal"><b>★★</b>Impact<br>tier</div>
+    </div>
+    <div class="bk-stats">
+      <div><div class="num">480</div><div class="lab">Membership points</div></div>
+      <div><div class="num">2</div><div class="lab">Stays stamped</div></div>
+      <div><div class="num">2</div><div class="lab">Homes helped fund</div></div>
+    </div>
+    <div class="bk-stamps">
+      <div class="cap">Stamps collected</div>
+      <div class="stampgrid">
+        <div class="stamp"><span class="g">★★★</span><span class="n">Pensió Gràcia</span><span class="d">Mar 2026</span></div>
+        <div class="stamp"><span class="g">★★</span><span class="n">Hostal Trinitat</span><span class="d">Jun 2026</span></div>
+        <div class="stamp empty"><span class="g">＋</span><span class="n">Your next stay</span><span class="d">Unstamped</span></div>
+        <div class="stamp empty"><span class="g">＋</span><span class="n">Your next stay</span><span class="d">Unstamped</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="perks">
+  <div class="wrap">
+    <h3>Perks</h3>
+    <p class="sub">Hospitality you cannot pay for, earned by staying.</p>
+
+    <div class="perk locked">
+      <div class="ico">🔒</div>
+      <div class="body">
+        <b>Community dinner in Poblenou</b>
+        <span>A long table with the La 111 residents-to-be, cooked by the block. Twelve seats a month.</span>
+        <div class="unlock-note">Unlocks after your first booking.</div>
+      </div>
+      <span class="state">Locked</span>
+    </div>
+
+    <div class="perk open">
+      <div class="ico">◆</div>
+      <div class="body">
+        <b>The neighbourhood table, Gràcia</b>
+        <span>Standing seat at the Thursday communal supper. Earned with your Gràcia stay.</span>
+      </div>
+      <span class="state">Open</span>
+    </div>
+
+    <div class="perk open">
+      <div class="ico">◆</div>
+      <div class="body">
+        <b>Open workshop, Trinitat Nova</b>
+        <span>The cooperative's Saturday build-and-repair session. Earned with your Trinitat stay.</span>
+      </div>
+      <span class="state">Open</span>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="guide.html">Book a stay to unlock more →</a>
+    </div>
+  </div>
+</section>
+
+<p class="disclaimer">Real projects, magnitudes illustrative.</p>
+<footer class="foot">
+  <div class="wrap">
+    <span>Retorn · Barcelona</span>
+    <span><a href="index.html">Home</a> · <a href="guide.html">Guide</a></span>
+    <span>Fund verified on-chain ✓</span>
+  </div>
+</footer>
+</body>
+</html>

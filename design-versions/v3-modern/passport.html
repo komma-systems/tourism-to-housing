@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retorn · My Passport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211c17;--ink-soft:#4a4238;--linen:#f6f1e8;--linen-deep:#ece3d4;--paper:#fffdf9;
+    --clay:#b5775a;--terra:#c45c38;--terra-deep:#a84a2b;--sage:#6f7a5e;--line:#e2d8c6;
+    --shadow:0 2px 8px rgba(33,28,23,.06),0 20px 48px -24px rgba(33,28,23,.22);
+    --radius:18px;--serif:'Fraunces',Georgia,serif;--sans:'Figtree',-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--sans);color:var(--ink);background:var(--linen);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;background:rgba(246,241,232,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .brand{font-family:var(--serif);font-weight:600;font-size:1.5rem;display:flex;align-items:center;gap:9px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--terra)}
+  .nav-links{display:flex;align-items:center;gap:30px;font-size:.95rem;font-weight:500}
+  .nav-links a{color:var(--ink-soft)}.nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;cursor:pointer;border:none;border-radius:999px;
+    transition:transform .2s,box-shadow .2s,background .2s;font-family:var(--sans)}
+  .btn-primary{background:var(--terra);color:#fff;padding:12px 26px;font-size:.98rem;box-shadow:0 8px 20px -8px rgba(196,92,56,.6)}
+  .btn-primary:hover{background:var(--terra-deep);transform:translateY(-2px)}
+  .btn-ghost{background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:11px 22px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:46px 40px 70px}
+
+  /* passport card */
+  .passport{position:relative;background:linear-gradient(145deg,#2a2017,#3a2c1f);color:#f3e8d6;border-radius:24px;padding:34px 38px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(33,28,23,.6)}
+  .passport::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 85% -10%,rgba(196,92,56,.35),transparent 60%);pointer-events:none}
+  .passport .pk{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d9a883;margin-bottom:6px}
+  .passport h1{font-family:var(--serif);font-weight:500;font-size:2.1rem;letter-spacing:-.01em}
+  .passport .who{opacity:.8;font-size:.95rem;margin-top:2px}
+  .pstats{display:flex;gap:40px;margin-top:28px;flex-wrap:wrap;position:relative;z-index:1}
+  .pstat .n{font-family:var(--serif);font-weight:600;font-size:2.3rem;line-height:1}
+  .pstat .n .star{color:var(--terra)}
+  .pstat .l{font-size:.82rem;opacity:.72;margin-top:4px;max-width:16ch}
+  .pts-bar{margin-top:26px;position:relative;z-index:1}
+  .pts-bar .top{display:flex;justify-content:space-between;font-size:.84rem;opacity:.82;margin-bottom:8px}
+  .pts-track{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+  .pts-track>span{display:block;height:100%;width:64%;background:linear-gradient(90deg,var(--terra),#e0a06f);border-radius:999px;animation:fill 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes fill{from{width:0}}
+
+  h2{font-family:var(--serif);font-weight:500;font-size:1.6rem;letter-spacing:-.01em;margin:48px 0 18px}
+
+  .stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stamp{aspect-ratio:1;border-radius:16px;border:1px dashed var(--clay);background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;position:relative}
+  .stamp.earned{border-style:solid;background:var(--paper);box-shadow:var(--shadow)}
+  .stamp.empty{opacity:.5;border-color:var(--line)}
+  .stamp .ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;margin-bottom:10px;
+    border:2px solid var(--terra);color:var(--terra);transform:rotate(-8deg)}
+  .stamp.empty .ring{border-color:var(--line);color:var(--line)}
+  .stamp .sn{font-family:var(--serif);font-weight:600;font-size:.98rem;line-height:1.15}
+  .stamp .sd{font-size:.76rem;color:var(--ink-soft);margin-top:3px}
+
+  /* perk */
+  .perk{display:flex;gap:22px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .perk .thumb{width:120px;height:120px;border-radius:14px;overflow:hidden;flex-shrink:0;position:relative}
+  .perk.locked .thumb::after{content:"";position:absolute;inset:0;background:rgba(33,28,23,.45)}
+  .perk .lockbadge{position:absolute;top:8px;left:8px;z-index:2;background:rgba(255,253,249,.92);border-radius:999px;padding:4px 10px;font-size:.74rem;font-weight:700;color:var(--clay)}
+  .perk .pbody{flex:1}
+  .perk .pt{font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--clay)}
+  .perk .ph{font-family:var(--serif);font-weight:600;font-size:1.4rem;letter-spacing:-.01em;margin:3px 0 6px}
+  .perk .pdesc{font-size:.96rem;color:var(--ink-soft);max-width:48ch}
+  .perk .pcta{margin-left:auto;text-align:right;flex-shrink:0}
+  .perk .pcta .note{font-size:.82rem;color:var(--ink-soft);margin-bottom:10px;max-width:16ch}
+  .perk.locked .ph{color:var(--ink-soft)}
+
+  footer{background:var(--ink);color:#d9cfbe;padding:40px;margin-top:20px}
+  .foot-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;font-size:.92rem}
+  .foot-in .brand{color:#fff}
+
+  @media(max-width:760px){
+    .stamps{grid-template-columns:repeat(2,1fr)}
+    .perk{flex-direction:column;align-items:flex-start}
+    .perk .pcta{margin-left:0;text-align:left}
+    .nav,.wrap{padding-left:20px;padding-right:20px}
+    .nav-links a:not(.btn){display:none}
+  }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="dot"></span>Retorn</a>
+    <div class="nav-links">
+      <a href="guide.html">The Guide</a>
+      <a href="index.html#how">How it works</a>
+      <a href="passport.html">My Passport</a>
+      <a href="guide.html" class="btn btn-primary">Browse stays</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <div class="passport">
+      <div class="pk">Retorn membership</div>
+      <h1>My Passport</h1>
+      <div class="who">Clara · member since 2026</div>
+      <div class="pstats">
+        <div class="pstat"><div class="n">240</div><div class="l">Membership points</div></div>
+        <div class="pstat"><div class="n">2</div><div class="l">Stays with Retorn hosts</div></div>
+        <div class="pstat"><div class="n"><span class="star">&#9733;</span> 3</div><div class="l">Homes your trips helped fund</div></div>
+      </div>
+      <div class="pts-bar">
+        <div class="top"><span>240 points</span><span>60 to your next perk</span></div>
+        <div class="pts-track"><span></span></div>
+      </div>
+    </div>
+
+    <h2>Your stamps</h2>
+    <div class="stamps">
+      <div class="stamp earned"><div class="ring">&#9733;</div><div class="sn">Gracia table</div><div class="sd">Thursday supper, Nov 2026</div></div>
+      <div class="stamp earned"><div class="ring">&#9775;</div><div class="sn">Trinitat kitchen</div><div class="sd">Resident walking tour</div></div>
+      <div class="stamp empty"><div class="ring">&#9675;</div><div class="sn">Poble-sec film night</div><div class="sd">Not yet</div></div>
+      <div class="stamp empty"><div class="ring">&#9675;</div><div class="sn">Raval supper club</div><div class="sd">Not yet</div></div>
+    </div>
+
+    <h2>Your perks</h2>
+    <div class="perk locked">
+      <div class="thumb">
+        <span class="lockbadge">&#128274; Locked</span>
+        <img src="https://picsum.photos/seed/poblenoudinner/300/300" alt="Community dinner table">
+      </div>
+      <div class="pbody">
+        <div class="pt">Non-transactional hospitality</div>
+        <div class="ph">Community dinner in Poblenou</div>
+        <div class="pdesc">A long table with the residents of La 111 and their neighbours. Home cooking, a seat that is yours, and the kind of evening you cannot book from outside. This is the welcome, not a product.</div>
+      </div>
+      <div class="pcta">
+        <div class="note">Unlocks after your first Retorn booking.</div>
+        <a href="guide.html" class="btn btn-primary">Book a stay to unlock</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-in">
+      <a href="index.html" class="brand"><span class="dot"></span>Retorn</a>
+      <div style="display:flex;gap:28px;flex-wrap:wrap"><a href="guide.html">The Guide</a><a href="index.html#how">How it works</a></div>
+      <span style="opacity:.6">Built for ETHGlobal Mumbai 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
