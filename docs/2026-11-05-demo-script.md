@@ -43,7 +43,7 @@ can leave a home behind in the place he visits, and get a warmer trip for it.
 
 ---
 
-## Video script v2 (3:30, about 345 spoken words, leaving room for pauses and the transaction wait)
+## Video script v2 (3:35, about 380 spoken words, leaving room for pauses and the transaction wait)
 
 Rewritten 5 Nov 2026 (evening) from the review at the end of this file: data hook
 first, Clara on camera early, the real product on screen by 1:00, one mechanism in
@@ -52,30 +52,45 @@ the explainer, and Beat 5 as the centrepiece. Figures are sourced in
 judging; there, the papercraft shrinks to the hook and the house rising, and the
 spare time goes to the live app.
 
-### Beat 0: The hook (0:00 to 0:10)
-**On screen:** image 1 (Barcelona street in colour), slow zoom. In post: "Rent +40%", "Wages +4%", "after
-inflation, Barcelona, decade to 2023"; then "Wages still buy less than in 2010".
-**Say:** "Over the decade to 2023, after inflation, rents in Barcelona rose about 40%.
-Wages rose about 4%, and they still buy less than they did in 2010. Tourism is one
-of the reasons."
+### Beat 0: The hook (0:00 to 0:15)
+Revised 6 Nov so viewers who don't know Barcelona (Indian audience, international
+judges) feel the scale straight away. Every figure is the most striking true one we
+have; see DATA-SOURCES.md, section "Gravity figures".
 
-### Beat 1: Clara on camera (0:10 to 0:30)
+**On screen:** image 1 (Barcelona street in colour: Sagrada Família spires, yellow and
+black taxi, flower-tile pavement; made 6 Nov), slow zoom. In post, large, one at a
+time: "Rent +40%" and "Wages +4%" (small line: "after inflation, Barcelona, decade to
+2023"); then "Average new rent = almost 90% of a minimum wage" (small line: "average
+new contract, end 2025; full-time minimum wage after tax, 2026"). The spires fill the
+upper left, so the figures sit in the sky above them or on the right; if that is too
+crowded, show them on a plain paper card just before the image.
+**Say:** "Over the decade to 2023, after inflation, rents in Barcelona rose about 40%.
+Wages rose about 4%. Today the average new rent takes almost 90% of a full-time
+minimum wage. Tourism is one of the reasons."
+
+Optional, only in Clara's own voice (no official figure found yet): "I know people in
+their forties who still share a flat because one salary can't pay for one home."
+
+### Beat 1: Clara on camera (0:15 to 0:35)
 **On screen:** Clara, face to camera, eye level, window light.
 **Say:** "I'm Clara Gromaches. I've worked for years on housing and land commons in
 Catalonia, with co-ops, tenants' organisations and municipalities, and for five
 years at dOrg I built housing DAO prototypes. This project is where those two pieces
 of work meet."
 
-### Beat 2: The usual way (0:30 to 0:55)
+### Beat 2: The usual way (0:35 to 1:05)
 **On screen:** image 3 (Ajay in Mumbai, two paths), if made; then back on the street:
 image 1 crossfades into image 2, the colour drains, flats become suitcases,
-"Tourists go home" banners.
-**Say:** "Ajay is booking a trip from Mumbai to Barcelona. The usual way, he rents a
-short-stay flat. That flat used to be someone's home, and there are thousands like
-it. Nobody in this booking means any harm, and it still adds to the pressure pushing
-residents out."
+"Tourists go home" banners. Captions in post as each figure is said: "120,000+ Indian
+visitors to Catalonia, 2024"; "~10,000 tourist-flat licences end Nov 2028"; "~4
+evictions a day".
+**Say:** "Ajay is booking a trip from Mumbai to Barcelona, like the more than 120,000
+Indians who visited Catalonia in 2024. The usual way, he rents a short-stay flat that
+used to be someone's home. It got so bad that Catalonia passed a law to phase tourist
+flats out, and Barcelona says about 10,000 licences end in 2028. Meanwhile the courts
+still carry out almost four evictions a day."
 
-### Beat 3: The other way, and what we built (0:55 to 1:30)
+### Beat 3: The other way, and what we built (1:05 to 1:40)
 **On screen:** straight into the live Guide: the star filter, a three-star stay, its
 funded homes.
 **Say:** "Or he books through Tourism-to-Housing. It's a travel guide where every stay
@@ -84,7 +99,7 @@ can check on-chain. Hosts put capital into a fund that lends to cooperative hous
 homes taken out of the market for good. Ajay pays nothing extra, and his host
 connects him with the people who live there."
 
-### Beat 4: Behind the stars (1:30 to 1:55)
+### Beat 4: Behind the stars (1:40 to 2:00)
 **On screen:** click from a star to the transparency view. Lower-third captions:
 "EURC on Arc", then "ENS name" as it resolves.
 **Say:** "Behind each star is a fund held in EURC on Arc, Circle's chain for
@@ -93,7 +108,7 @@ certificate behind the stars can't be bought or transferred, and each pool and h
 has its own ENS name."
 (Keep the ENS sentence only if ENS names resolve in the app by recording time.)
 
-### Beat 5: The live proof (1:55 to 2:50) **[the beat to protect]**
+### Beat 5: The live proof (2:00 to 2:55) **[the beat to protect]**
 **On screen:** image 4 (empty grey plot) crossfades into image 5 (the house has
 risen, colour back); hard cut to the Studio: a governor-lend
 on a fresh commons, wallet confirmation, the transaction on Arcscan with the hash
@@ -103,7 +118,7 @@ on Arc testnet." (Pause while it confirms.) "There it is on Arcscan. The steward
 confirms the homes are delivered, and the Guide now shows a stay that didn't exist a
 minute ago. Hosts get their capital back with a small return, up to 2.5%."
 
-### Beat 6: The ask (2:50 to 3:30)
+### Beat 6: The ask (2:55 to 3:35)
 **On screen:** Clara on camera or image 5 held; end card with the live URL and the
 repo (Meld end-card style).
 **Say:** "We built the machine this weekend. Next week I present it at Degentrify in

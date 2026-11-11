@@ -35,7 +35,7 @@ note their image URLs:
 - `08-grey-meeting-clean.png`: the grey world.
 - `04-braid-on-grey-clean.png`: glowing threads in the grey.
 
-In the prompts below, replace `URL01`, `URL06`, `URL08`, `URL04` with those URLs.
+Put them in the **Style reference** slot (the round icon) for each image, as listed per image below. Do not type `--sref` with placeholder names; Midjourney rejects it.
 `--sw` is style weight: start at 200; lower it to 100 if the result copies the Meld
 scenes too closely, raise it to 400 if it drifts away from the paper look.
 
@@ -43,19 +43,34 @@ Midjourney gives four options per prompt. Pick one and upscale it before editing
 
 ---
 
-## Image 1 (Midjourney): Barcelona in colour
+## Image 1 (Midjourney): Barcelona in colour (done 6 Nov)
+
+The first version (no landmarks) came out as a generic old town. What makes it read as
+Barcelona: the chamfered Eixample corners, the Sagrada Família, the yellow and black
+taxi, the flower-pattern pavement tiles (*panot*, the Barcelona pavement tile), and
+modernista facades. The colour words (soft coral, cream, powder blue, faded teal) give
+the tone Clara picked. Style reference slot: Meld 01, plus the coral and blue street
+image she liked.
 
 ```
-papercraft diorama of a Barcelona Eixample street corner, cream paper apartment buildings with wrought-iron balconies, green shutters, potted geraniums, laundry lines, neighbours chatting on balconies, an old man carrying a bread loaf, a child on a scooter, warm late-afternoon golden light, layered cut paper and cardboard, softly painted paper faces, visible paper grain and folded edges, miniature tilt-shift depth of field, stop-motion film still, wide calm sky in the upper left --ar 16:9 --sref URL01 URL06 --sw 200
+papercraft diorama of a Barcelona Eixample street at a wide chamfered corner, modernista apartment buildings painted soft coral, cream and powder blue, faded teal shutters, ornate wrought-iron balconies with potted geraniums and laundry lines, a deep blue arched doorway, Sagrada Família spires in the distance, a yellow and black Barcelona taxi, grey hexagonal flower-pattern pavement tiles, neighbours chatting on balconies, an old man carrying a bread loaf, a child on a scooter, warm late-afternoon light, layered cut paper and cardboard, softly painted paper faces, visible paper grain and folded edges, miniature tilt-shift depth of field, stop-motion film still, wide calm sky in the upper left --ar 16:9 --sw 200
 ```
 
-Check: the empty sky in the upper left is where the rent and wage figures go. If it
-is too busy, regenerate.
+The spires take the upper left, so the hook figures go above them or on the right
+(see Beat 0 in the script).
 
 ## Image 2 (Midjourney editor, edit of image 1): homes become tourist lets
 
-Open the upscaled image 1 in Midjourney's editor. Select (erase) only the areas to
-change, and keep the buildings outside the selection so they stay exactly in place.
+**Getting the image into the editor:** in Create, click image 1 and use **Open
+Editor** (bottom right of the panel). Opening Edit from the left sidebar gives an
+empty editor; there you can load the image with "Edit uploaded image" (download it
+first) or "Edit from URL". In the editor: Paint, then Erase to brush over the area
+(or Smart Select for a person), type the change in the top box, then **Submit edit**.
+One area per edit. If "Attach to prompt" still holds an image and results look mixed,
+remove it.
+
+Select (erase) only the areas to change, and keep the buildings outside the selection
+so they stay exactly in place.
 
 1. Select two or three balconies and windows on the facade. Prompt:
    ```
@@ -69,8 +84,13 @@ change, and keep the buildings outside the selection so they stay exactly in pla
    ```
    hand-painted cloth protest banners hanging from the balconies, papercraft diorama
    ```
-   Midjourney often garbles lettering, so leave the banners blank and add
-   "TOURISTS GO HOME" as text in the video editor.
+   V8 renders the lettering well (tested 6 Nov), so you can ask for the words
+   directly: `a hand-painted cloth banner reading "TOURISTS GO HOME"`. If it
+   garbles, leave the banner blank and add the text in the video editor.
+
+**Quick fallback (no crossfade):** generate image 2 as a new image with the image 1
+prompt minus the happy details, plus the banner, suitcases and boxes. The street will
+differ a little, so cut between 1 and 2 instead of crossfading.
 
 In the video editor: crossfade from image 1 to image 2 while taking the saturation
 down to zero over 2 to 3 seconds, so the colour drains as the flats leave. Cool the
@@ -81,23 +101,28 @@ smaller area.
 
 ## Image 3 (Midjourney, optional): Ajay in Mumbai
 
+Style reference slot: Meld 01 and 04.
+
 ```
-papercraft diorama of a young Indian man around 28 with short black hair and light stubble, wearing a yellow paper raincoat, sitting on a bed in a small room in Mumbai at night, monsoon rain on the window, paper Mumbai skyline outside, holding a glowing phone, two paper paths unfolding out of the phone across the floor and forking, one a plain grey paper path, one a glowing braided rope of red, blue and yellow threads, warm lamp light against blue night, layered cut paper and cardboard, softly painted paper face, miniature tilt-shift depth of field, stop-motion film still --ar 16:9 --sref URL01 URL04 --sw 200
+papercraft diorama of a young Indian man around 28 with short black hair and light stubble, wearing a yellow paper raincoat, sitting on a bed in a small room in Mumbai at night, monsoon rain on the window, paper Mumbai skyline outside, holding a glowing phone, two paper paths unfolding out of the phone across the floor and forking, one a plain grey paper path, one a glowing braided rope of red, blue and yellow threads, warm lamp light against blue night, layered cut paper and cardboard, softly painted paper face, miniature tilt-shift depth of field, stop-motion film still --ar 16:9 --sw 200
 ```
 
 ## Image 4 (Midjourney): the empty plot
 
+Style reference slot: Meld 08 and 04 (remove 01 and 06).
+
 ```
-papercraft diorama of an empty grey cardboard building plot between two grey paper apartment blocks in Barcelona, the loose end of a glowing braided rope of red, blue and yellow paper threads lying on the ground in the middle of the plot, soft cool light, everything grey except the glowing rope, layered cut paper and cardboard, visible paper grain and folded edges, miniature tilt-shift depth of field, stop-motion film still --ar 16:9 --sref URL08 URL04 --sw 200
+papercraft diorama of an empty grey cardboard building plot between two grey paper apartment blocks in Barcelona, the loose end of a glowing braided rope of red, blue and yellow paper threads lying on the ground in the middle of the plot, soft cool light, everything grey except the glowing rope, layered cut paper and cardboard, visible paper grain and folded edges, miniature tilt-shift depth of field, stop-motion film still --ar 16:9 --sw 200
 ```
 
 ## Image 5 (Midjourney editor, edit of image 4): the house rises
 
 Open the upscaled image 4 in Midjourney's editor. Select only the empty plot (include
-the rope's end) and keep the two side buildings outside the selection. Prompt:
+the rope's end) and keep the two side buildings outside the selection. If the editor
+has a style reference slot, put Meld 01 in it. Prompt:
 
 ```
-a small paper cooperative house standing in the plot as if it has unfolded upward from the ground, timber-coloured paper walls, planted balconies, warm golden light in every window, a braided rope of red, blue and yellow threads tied around its base in a firm knot, a small paper card with three hand-cut gold stars by the door, full warm colour, papercraft diorama --sref URL01
+a small paper cooperative house standing in the plot as if it has unfolded upward from the ground, timber-coloured paper walls, planted balconies, warm golden light in every window, a braided rope of red, blue and yellow threads tied around its base in a firm knot, a small paper card with three hand-cut gold stars by the door, full warm colour, papercraft diorama
 ```
 
 The house comes out in colour while the street around it stays grey, which is the
