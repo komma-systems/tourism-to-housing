@@ -1,6 +1,8 @@
 # Tourism-to-Housing Impact Pool
 
-**ETHGlobal Mumbai submission by [KOMMA](https://www.komma.systems/en/tourism-to-housing).**
+**Built by Clara Gromaches at ETHGlobal Mumbai, November 2026.** Part of the
+Tourism-to-Housing Fund, a [Komma](https://www.komma.systems/en/tourism-to-housing)
+pilot. Not entered into the hackathon judging.
 A curated guide where travellers book extraordinary places to stay, and a share
 of what they pay flows into a transparent on-chain **fund** that acquires
 permanently affordable housing for the people who live there. Every euro is
