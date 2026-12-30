@@ -395,3 +395,40 @@ body {
 .sv-footer a:hover {
   color: #fff;
 }
+
+/* Subscribe desk: the two paths, and form fields. */
+.sv .sv-tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--sv-border);
+  border-radius: 999px;
+  background: var(--sv-surface);
+}
+.sv .sv-tab {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--sv-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.sv .sv-tab:hover { color: #0b0b0f; }
+.sv .sv-tab[aria-selected="true"] {
+  background: #fff;
+  color: #0b0b0f;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.08);
+}
+.sv .sv-input {
+  width: 100%;
+  border: 1px solid var(--sv-border);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  background: #fff;
+}
+.sv .sv-input:focus {
+  outline: none;
+  border-color: var(--sv-accent);
+  box-shadow: 0 0 0 3px var(--sv-accent-soft);
+}

@@ -25,6 +25,11 @@ export default function V2Subscribe() {
             {TERM_YEARS} years, you get your principal back at maturity, and you get a public
             certificate recording the homes your subscription funded.
           </p>
+          <p className="sv-faint text-[0.9rem] leading-relaxed mt-4 max-w-[58ch]">
+            Pick a size and register your interest, which takes no wallet and charges nothing. The
+            second path runs the same subscription through the register contract on the Arc testnet,
+            for anyone who wants to see the mechanics work.
+          </p>
         </div>
       </section>
 
