@@ -86,3 +86,17 @@ the site at the real routes (`/`, `/subscribe`, `/ledger`, `/certificate`, `/com
 `/governance`). Design A, the prospectus, and the temporary A/B switcher are deleted.
 The `/commons` page was rebuilt in the B language, since B had no equivalent.
 The old field guide stays at `/stays` and `/studio`, off the navigation.
+
+## 30 December 2026, no wallet on the front door, and the site goes live
+
+The subscription desk now opens on a no-wallet path: pick a pack, fill in the
+business details, and the request leaves through the operator's own mail client.
+The wallet flow sits behind a second labelled path described as the register on
+the Arc testnet. Reason: the application describes the chain layer as a public
+register of subscriptions and attested delivery, with the security issued by a
+licensed entity, so a wallet gate on the first screen contradicts it and shuts
+out the finance manager of a hotel, who is the actual reader.
+
+Deployed to tourism-to-housing.pages.dev (Cloudflare Pages, direct upload,
+deployment a18cf371). The branch rebuild-subscription-desk is pushed. Merging it
+into main is Clara's call.
