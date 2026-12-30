@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "@/components/providers";
-import { DesignSwitch } from "@/components/design-switch";
 
 export const metadata: Metadata = {
   title: "Retorn · tourism revenue for housing that stays out of the market",
@@ -29,7 +28,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Providers>
           {children}
-          <DesignSwitch />
         </Providers>
       </body>
     </html>

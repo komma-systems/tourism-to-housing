@@ -1,25 +1,28 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Header, Footer } from "@/components/site";
-import { CommonsView } from "@/components/commons-view";
+import { SvHeader, SvFooter } from "@/components/sv";
+import { SvCommons } from "@/components/sv-commons";
 import { retorn } from "@/lib/retorn";
 
 export const metadata: Metadata = {
   title: "Building · Retorn",
-  description: "A building funded from the pool, with its tenure, homes and steward attestation.",
+  description: "A building bought inside the pre-emption window, with delivery attested on chain.",
 };
 
 export default async function CommonsPage() {
   const commons = await retorn.listCommons();
+
   return (
-    <>
-      <Header />
-      <section className="mx-auto max-w-5xl px-6 pt-14 pb-16">
-        <Suspense fallback={<p className="source">Loading…</p>}>
-          <CommonsView commons={commons} />
-        </Suspense>
+    <div className="sv">
+      <SvHeader />
+      <section className="sv-hero">
+        <div className="mx-auto max-w-6xl px-6 pt-16 pb-20">
+          <Suspense fallback={null}>
+            <SvCommons commons={commons} />
+          </Suspense>
+        </div>
       </section>
-      <Footer />
-    </>
+      <SvFooter />
+    </div>
   );
 }

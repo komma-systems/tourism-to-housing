@@ -6,17 +6,17 @@ export function SvHeader() {
   return (
     <header className="sticky top-0 z-20 backdrop-blur bg-white/85 border-b" style={{ borderColor: "var(--sv-border)" }}>
       <div className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between gap-6">
-        <Link href="/v2" className="flex items-center gap-2.5">
+        <Link href="/" className="flex items-center gap-2.5">
           <Mark />
           <span className="font-semibold tracking-[-0.03em] text-[1.05rem]">Retorn</span>
         </Link>
         <nav className="hidden md:flex items-center gap-7 text-[0.925rem] sv-muted">
-          <Link href="/v2#how" className="hover:text-black">How it works</Link>
-          <Link href="/v2#rate" className="hover:text-black">Rate</Link>
-          <Link href="/v2/ledger" className="hover:text-black">Ledger</Link>
-          <Link href="/v2/governance" className="hover:text-black">Governance</Link>
+          <Link href="/#how" className="hover:text-black">How it works</Link>
+          <Link href="/#rate" className="hover:text-black">Rate</Link>
+          <Link href="//ledger" className="hover:text-black">Ledger</Link>
+          <Link href="//governance" className="hover:text-black">Governance</Link>
         </nav>
-        <Link href="/v2/subscribe" className="sv-btn sv-btn--primary">
+        <Link href="//subscribe" className="sv-btn sv-btn--primary">
           Subscribe
         </Link>
       </div>
@@ -62,10 +62,10 @@ export function SvFooter() {
         <div>
           <p className="text-white font-medium mb-3">Product</p>
           <ul className="space-y-2">
-            <li><Link href="/v2/subscribe">Subscribe</Link></li>
-            <li><Link href="/v2/ledger">Ledger</Link></li>
-            <li><Link href="/v2/certificate">Certificates</Link></li>
-            <li><Link href="/v2/governance">Governance</Link></li>
+            <li><Link href="//subscribe">Subscribe</Link></li>
+            <li><Link href="//ledger">Ledger</Link></li>
+            <li><Link href="//certificate">Certificates</Link></li>
+            <li><Link href="//governance">Governance</Link></li>
           </ul>
         </div>
         <div>

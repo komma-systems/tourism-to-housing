@@ -25,7 +25,7 @@ export function SvCertificate({
     return (
       <p className="sv-muted">
         No certificate with that number.{" "}
-        <Link className="underline underline-offset-2" href="/v2/ledger">
+        <Link className="underline underline-offset-2" href="//ledger">
           See the ledger
         </Link>
         .
@@ -114,7 +114,7 @@ export function SvCertificate({
         <button className="sv-btn sv-btn--primary w-full mt-3" onClick={() => window.print()}>
           Print certificate
         </button>
-        <Link className="sv-btn sv-btn--ghost w-full mt-3" href="/v2/ledger">
+        <Link className="sv-btn sv-btn--ghost w-full mt-3" href="//ledger">
           All certificates
         </Link>
       </aside>

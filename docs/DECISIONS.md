@@ -78,3 +78,11 @@ lives under /v2. Both read the same data, the same terms file and the same figur
 and the subscribe flow is shared through lib/use-subscription.ts, so whichever loses can
 be deleted without touching the other. A temporary switcher (components/design-switch.tsx)
 sits at the bottom of every page for choosing between them, and comes out afterwards.
+
+## 30 December 2026, design chosen
+
+Clara picked design B (the fintech one) after comparing both on localhost. B is now
+the site at the real routes (`/`, `/subscribe`, `/ledger`, `/certificate`, `/commons`,
+`/governance`). Design A, the prospectus, and the temporary A/B switcher are deleted.
+The `/commons` page was rebuilt in the B language, since B had no equivalent.
+The old field guide stays at `/stays` and `/studio`, off the navigation.

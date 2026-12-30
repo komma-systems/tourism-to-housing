@@ -1,54 +1,45 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Header, Footer, Rule } from "@/components/site";
-import { CertificateView } from "@/components/certificate-view";
+import { SvHeader, SvFooter, SvSection } from "@/components/sv";
+import { SvCertificate } from "@/components/sv-certificate";
 import { retorn } from "@/lib/retorn";
 
 export const metadata: Metadata = {
   title: "Certificate · Retorn",
-  description:
-    "A public, non-transferable record of one subscription and the homes it funded.",
+  description: "A public, non-transferable record of one subscription and the homes it funded.",
 };
 
-export default async function CertificatePage() {
+export default async function V2Certificate() {
   const [subscriptions, commons] = await Promise.all([
     retorn.listSubscriptions(),
     retorn.listCommons(),
   ]);
 
   return (
-    <>
+    <div className="sv">
       <div className="no-print">
-        <Header />
+        <SvHeader />
       </div>
 
-      <section className="mx-auto max-w-5xl px-6 pt-12 pb-6 no-print">
-        <h1 className="font-serif text-[2.2rem] md:text-[3rem] leading-[1.06] tracking-tight">
-          Certificate
-        </h1>
-        <div className="doc mt-5">
-          <p className="wide">
-            One subscription, what it is owed, and the housing it funded. The certificate is held
-            by the operator&apos;s address and cannot be transferred. Anyone can open it, which is
-            the point: an impact claim in this sector is usually marketing, and this one can be
-            checked against the chain.
+      <section className="sv-hero border-b no-print" style={{ borderColor: "var(--sv-border)" }}>
+        <div className="mx-auto max-w-6xl px-6 pt-16 pb-12">
+          <h1 className="text-[2.4rem] md:text-[3.2rem]">Certificate</h1>
+          <p className="sv-muted text-[1.075rem] leading-relaxed mt-5 max-w-[58ch]">
+            One subscription, what it is owed, and the housing it funded. An impact claim in this
+            sector is usually marketing. This one can be checked against the chain.
           </p>
         </div>
       </section>
 
-      <div className="no-print">
-        <Rule />
-      </div>
-
-      <section className="mx-auto max-w-5xl px-6 py-10">
-        <Suspense fallback={<p className="source">Loading the certificate…</p>}>
-          <CertificateView subscriptions={subscriptions} commons={commons} />
+      <SvSection>
+        <Suspense fallback={<p className="sv-muted">Loading the certificate…</p>}>
+          <SvCertificate subscriptions={subscriptions} commons={commons} />
         </Suspense>
-      </section>
+      </SvSection>
 
       <div className="no-print">
-        <Footer />
+        <SvFooter />
       </div>
-    </>
+    </div>
   );
 }

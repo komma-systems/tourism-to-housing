@@ -1,150 +1,138 @@
 import type { Metadata } from "next";
-import { Header, Footer, Section, Rule, Address } from "@/components/site";
+import { SvHeader, SvFooter, SvSection } from "@/components/sv";
 import { retorn } from "@/lib/retorn";
 import { COUPON, LOAN_RATE, TERM_YEARS } from "@/lib/terms";
 
 export const metadata: Metadata = {
   title: "Governance · Retorn",
-  description:
-    "Who sets the rate, what is published under an open licence, and the questions that are still open.",
+  description: "Who sets the rate, what is published openly, and what is still unresolved.",
 };
 
-export default async function Governance() {
+const OPEN = [
+  {
+    n: "01",
+    title: "Collective investment rules",
+    body: "Whether the instrument falls outside Spanish collective investment rules. This needs Spanish counsel and it has to be settled first, because every other question is downstream of it.",
+  },
+  {
+    n: "02",
+    title: "The land registry",
+    body: "Whether the resale restriction can be recorded against a title. A registry practitioner has to test it. Without it the permanence is contractual, which is weaker than it sounds.",
+  },
+  {
+    n: "03",
+    title: "Who issues",
+    body: "Whether a standing issue is better hosted by an existing ethical finance cooperative. If it is, this becomes the subscription and verification layer under their issue.",
+  },
+  {
+    n: "04",
+    title: "Speed",
+    body: "Whether re-assembling the documentation actually makes a community fast enough to use the two months. That can only be answered against a real notification.",
+  },
+];
+
+export default async function V2Governance() {
   const pool = await retorn.getPool();
 
   return (
-    <>
-      <Header />
+    <div className="sv">
+      <SvHeader />
 
-      <section className="mx-auto max-w-5xl px-6 pt-14 pb-8">
-        <h1 className="font-serif text-[2.4rem] md:text-[3.4rem] leading-[1.06] tracking-tight">
-          Governance
-        </h1>
-        <div className="doc mt-6">
-          <p className="wide">
-            Who decides the rate, what gets published, and what nobody has answered yet. A pool
-            that lends to housing cooperatives has to be governed by the people it lends to as well
-            as the people who fund it, and saying so is easier than building it.
+      <section className="sv-hero border-b" style={{ borderColor: "var(--sv-border)" }}>
+        <div className="mx-auto max-w-6xl px-6 pt-16 pb-12">
+          <h1 className="text-[2.4rem] md:text-[3.2rem] max-w-[16ch]">Governance</h1>
+          <p className="sv-muted text-[1.075rem] leading-relaxed mt-5 max-w-[58ch]">
+            A pool that lends to housing cooperatives has to be governed by the people it lends to
+            as well as the people who fund it. Saying so is easier than building it.
           </p>
         </div>
       </section>
 
-      <Rule />
-
-      <Section label="The rate" title="Who sets it">
-        <div className="doc">
-          <p className="wide">
-            In this prototype the coupon is {COUPON} and the loan rate {LOAN_RATE}, over a{" "}
-            {TERM_YEARS} year term, and I set all three. In the structure as proposed, a council of
-            administration, contributors and residents would set them. No such council exists. The
-            work of convening it, meeting at existing cooperatives, and publishing what comes out of
-            those meetings, is the part that decides whether this is a financial product or a piece
-            of shared infrastructure.
-          </p>
-          <p className="wide">
-            A rate is a political decision wearing a number. Set it too high and residents pay for
-            the operators&apos; return. Set it too low and the pool never fills. The 25 basis points
-            between what a cooperative pays and what a subscriber receives are the whole argument,
-            and a council of people with something at stake should be the ones arguing about it.
-          </p>
+      <SvSection
+        eyebrow="The rate"
+        title="A rate is a political decision wearing a number."
+        lede={`In this prototype the coupon is ${COUPON} and the loan rate ${LOAN_RATE} over a ${TERM_YEARS} year term, and I set all three. In the structure as proposed, a council of administration, contributors and residents would set them. No such council exists yet.`}
+      >
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="sv-card p-6">
+            <p className="sv-label">Set too high</p>
+            <p className="sv-muted text-[0.95rem] leading-relaxed mt-3">
+              Residents end up paying for the operators&apos; return through their housing costs,
+              which is the thing the structure exists to prevent.
+            </p>
+          </div>
+          <div className="sv-card p-6">
+            <p className="sv-label">Set too low</p>
+            <p className="sv-muted text-[0.95rem] leading-relaxed mt-3">
+              The pool never fills, and capital is not standing when a notification arrives. The 25
+              basis points in between are the whole argument.
+            </p>
+          </div>
         </div>
-      </Section>
+      </SvSection>
 
-      <Rule />
-
-      <Section label="Open licence" title="What gets published">
-        <div className="doc grid md:grid-cols-2 gap-x-12">
-          <div>
-            <p>
+      <SvSection surface eyebrow="Open licence" title="What gets published.">
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="sv-card p-6">
+            <p className="font-medium">The legal layer</p>
+            <p className="sv-muted text-[0.95rem] leading-relaxed mt-3">
               The agreement schema, the Catalan clauses, the property-law checks and the
-              verification protocol, all under an open licence. Legal templates are normally the
-              private asset of whoever paid for them, which is why every group starts again with its
-              own notary, and why no second city has this structure.
+              verification protocol, under an open licence. Legal templates are normally the private
+              asset of whoever paid for them, which is why every group starts again with its own
+              notary and why no second city has this structure.
             </p>
           </div>
-          <div>
-            <p>
-              The code is already open. Contracts are MIT licensed and deployed publicly on the Arc
-              testnet, so the mechanism can be read, forked and run by anyone, under whatever
-              property law they have.
+          <div className="sv-card p-6">
+            <p className="font-medium">The code</p>
+            <p className="sv-muted text-[0.95rem] leading-relaxed mt-3">
+              MIT licensed and deployed publicly on the Arc testnet, so the mechanism can be read,
+              forked and run under whatever property law a city has.
             </p>
+            <ul className="mt-5 space-y-2 text-[0.85rem]">
+              {pool.contracts.map((c) => (
+                <li key={c.address}>
+                  <a className="sv-muted underline underline-offset-2 break-all" href={c.arcscanUrl}>
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-        <ul className="mt-9 space-y-3">
-          {pool.contracts.map((c) => (
-            <li key={c.address} className="flex flex-wrap gap-x-4 items-baseline">
-              <span className="font-serif text-[1.05rem] min-w-[16rem]">{c.label}</span>
-              <Address value={c.address} />
-            </li>
+      </SvSection>
+
+      <SvSection eyebrow="Unresolved" title="What is still open.">
+        <div className="grid gap-5 md:grid-cols-2">
+          {OPEN.map((o) => (
+            <div key={o.n} className="sv-card p-6">
+              <p className="sv-num text-[0.95rem]" style={{ color: "var(--sv-accent)" }}>{o.n}</p>
+              <h3 className="text-[1.15rem] mt-3">{o.title}</h3>
+              <p className="sv-muted text-[0.95rem] leading-relaxed mt-2.5">{o.body}</p>
+            </div>
           ))}
-        </ul>
-        <p className="source mt-5">
-          <a href="https://github.com/komma-systems/tourism-to-housing">
-            github.com/komma-systems/tourism-to-housing
-          </a>
-        </p>
-      </Section>
-
-      <Rule />
-
-      <Section label="Unresolved" title="What is still open">
-        <ol className="doc space-y-6 list-none max-w-[38rem]">
-          <Open n="One">
-            Whether the instrument falls outside Spanish collective investment rules. This needs
-            Spanish counsel and it is the first thing that has to be settled, because every other
-            question is downstream of it.
-          </Open>
-          <Open n="Two">
-            Whether the resale restriction can be recorded against a title at the land registry. A
-            registry practitioner has to test it. Without it the permanence is contractual, which
-            is weaker than it sounds.
-          </Open>
-          <Open n="Three">
-            Whether a standing issue is better hosted by an existing ethical finance cooperative. If
-            it is, this becomes the subscription and verification layer under their issue, and the
-            pool contract stops being the instrument.
-          </Open>
-          <Open n="Four">
-            Whether re-assembling the documentation actually makes a community fast enough to use
-            the two months. That question can only be answered against a real notification, with
-            people who have received one.
-          </Open>
-        </ol>
-      </Section>
-
-      <Rule />
-
-      <Section label="Who built this">
-        <div className="doc">
-          <p className="wide">
-            Clara Gromaches, an architect working on housing and land commons. I have written the
-            viability and financial plans behind cooperative housing projects in Catalonia, advise
-            rural municipalities on getting cooperative social housing built on land they already
-            hold, and spent five years leading operations at a decentralised finance studio. Before
-            any of that I spent nine years working in Costa Brava tourism, which is where the
-            question behind this comes from.
-          </p>
-          <p className="wide">
-            Retorn is a Komma pilot. The prototype was built at ETHGlobal Mumbai in November 2026
-            and has been rebuilt since as a subscription desk.
-          </p>
         </div>
-        <p className="source mt-6">
-          <a href="mailto:clara@komma.systems?subject=Retorn">clara@komma.systems</a> ·{" "}
-          <a href="https://claragromaches.com/work/tourism-housing/">claragromaches.com</a>
+      </SvSection>
+
+      <SvSection surface eyebrow="Who built this" title="Clara Gromaches.">
+        <p className="sv-muted text-[1rem] leading-relaxed max-w-[62ch]">
+          An architect working on housing and land commons. I have written the viability and
+          financial plans behind cooperative housing projects in Catalonia, advise rural
+          municipalities on getting cooperative social housing built on land they already hold, and
+          spent five years leading operations at a decentralised finance studio. Before any of that
+          I spent nine years working in Costa Brava tourism, which is where the question behind this
+          comes from.
         </p>
-      </Section>
+        <div className="flex flex-wrap gap-3 mt-7">
+          <a className="sv-btn sv-btn--primary" href="mailto:clara@komma.systems?subject=Retorn">
+            clara@komma.systems
+          </a>
+          <a className="sv-btn sv-btn--ghost" href="https://claragromaches.com/work/tourism-housing/">
+            claragromaches.com
+          </a>
+        </div>
+      </SvSection>
 
-      <Footer />
-    </>
-  );
-}
-
-function Open({ n, children }: { n: string; children: React.ReactNode }) {
-  return (
-    <li>
-      <p className="eyebrow mb-2">{n}</p>
-      <p>{children}</p>
-    </li>
+      <SvFooter />
+    </div>
   );
 }
