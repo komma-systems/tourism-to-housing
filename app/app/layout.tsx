@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { DesignSwitch } from "@/components/design-switch";
@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   title: "Retorn · tourism revenue for housing that stays out of the market",
   description:
     "A standing pool, subscribed by tourism businesses, that lets housing cooperatives in Catalonia buy inside the two-month pre-emption window. Prototype on the Arc testnet.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
