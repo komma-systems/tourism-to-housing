@@ -216,3 +216,182 @@ body {
     margin: 18mm 22mm;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Version B: the Silicon Valley fintech treatment, under /v2. Modelled on how
+   Mercury and Stripe present a financial product: white ground, tight
+   near-black headlines, a single violet accent, soft-bordered cards, tabular
+   figures. Everything is scoped to .sv so the paper theme above is untouched.
+   --------------------------------------------------------------------------- */
+
+.sv {
+  --sv-bg: #ffffff;
+  --sv-surface: #fbfbfd;
+  --sv-border: #e6e8ec;
+  --sv-ink: #0b0b0f;
+  --sv-muted: #5f6673;
+  --sv-faint: #8b93a1;
+  --sv-accent: #4f46e5;
+  --sv-accent-soft: #eef0fe;
+  --sv-green: #0f7b4f;
+
+  background: var(--sv-bg);
+  color: var(--sv-ink);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -0.011em;
+}
+
+.sv ::selection {
+  background: var(--sv-accent-soft);
+}
+
+.sv h1,
+.sv h2,
+.sv h3 {
+  letter-spacing: -0.032em;
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.sv-muted {
+  color: var(--sv-muted);
+}
+.sv-faint {
+  color: var(--sv-faint);
+}
+
+.sv-hero {
+  background:
+    radial-gradient(60rem 30rem at 72% -10%, rgba(79, 70, 229, 0.10), transparent 60%),
+    radial-gradient(44rem 26rem at 8% 0%, rgba(15, 123, 79, 0.07), transparent 60%),
+    var(--sv-bg);
+}
+
+.sv-card {
+  background: var(--sv-bg);
+  border: 1px solid var(--sv-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(11, 11, 15, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.sv-card:hover {
+  border-color: #d2d6de;
+  box-shadow: 0 6px 20px rgba(11, 11, 15, 0.06);
+}
+.sv-card--selected {
+  border-color: var(--sv-accent);
+  box-shadow: 0 0 0 3px var(--sv-accent-soft);
+}
+
+.sv-surface {
+  background: var(--sv-surface);
+}
+
+.sv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--sv-border);
+  background: var(--sv-bg);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  color: var(--sv-muted);
+}
+
+.sv-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sv-green);
+  box-shadow: 0 0 0 3px rgba(15, 123, 79, 0.14);
+}
+
+.sv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  padding: 0.7rem 1.15rem;
+  font-size: 0.925rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+.sv-btn--primary {
+  background: var(--sv-ink);
+  color: #fff;
+}
+.sv-btn--primary:hover {
+  background: #23232b;
+}
+.sv-btn--accent {
+  background: var(--sv-accent);
+  color: #fff;
+}
+.sv-btn--accent:hover {
+  background: #4338ca;
+}
+.sv-btn--ghost {
+  border: 1px solid var(--sv-border);
+  color: var(--sv-ink);
+  background: var(--sv-bg);
+}
+.sv-btn--ghost:hover {
+  border-color: #d2d6de;
+}
+.sv-btn:disabled {
+  opacity: 0.55;
+}
+
+.sv-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--sv-faint);
+  text-transform: uppercase;
+}
+
+.sv-num {
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.sv-divider {
+  border: 0;
+  border-top: 1px solid var(--sv-border);
+}
+
+.sv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.sv-table th {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--sv-faint);
+  text-align: left;
+  padding: 0 0 0.75rem;
+  border-bottom: 1px solid var(--sv-border);
+}
+.sv-table td {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--sv-border);
+  font-size: 0.95rem;
+}
+.sv-table td.num,
+.sv-table th.num {
+  text-align: right;
+}
+
+.sv-footer {
+  background: #0b0b0f;
+  color: #c9ccd4;
+}
+.sv-footer a:hover {
+  color: #fff;
+}

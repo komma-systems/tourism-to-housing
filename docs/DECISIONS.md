@@ -66,3 +66,15 @@ series terms, mints a non-transferable certificate per subscription, and records
 a certificate can show what it funded without claiming a building bought before it was made.
 It never holds the money: the asset goes straight into the pool with the shares to the
 subscriber. Deploy script written and not run, since that spends from the deployer key.
+
+**30 Dec 2026, two designs to choose from.** Clara asked for a second front end in a
+Silicon Valley register, modelled on a working product rather than invented. Design B
+follows how Mercury and Stripe present a financial product: white ground, Inter, tight
+near-black headlines, one violet accent, soft-bordered cards, tabular figures, a sticky
+header with a single call to action, and a sticky order summary on the subscribe page.
+
+Design A (prospectus, warm paper, Source Serif 4) lives at the normal routes. Design B
+lives under /v2. Both read the same data, the same terms file and the same figures file,
+and the subscribe flow is shared through lib/use-subscription.ts, so whichever loses can
+be deleted without touching the other. A temporary switcher (components/design-switch.tsx)
+sits at the bottom of every page for choosing between them, and comes out afterwards.
