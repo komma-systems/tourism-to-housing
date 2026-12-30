@@ -6,6 +6,8 @@ export const addresses = {
   certificate: "0xe78C3C1C8FDd6E07107d1d2A6AE113734A0010DA",
   proof: "0xD1AA2dfA028a44BC6b145ADF43251B56306972F7",
   pool: "0x714272F6cB38A74a6A78464406a5b0d5199024Dd",
+  // Filled in by scripts/deploy-register-arc.js in the contracts package.
+  register: "0x0000000000000000000000000000000000000000",
 } as const;
 
 // Alias kept for the existing pages.
@@ -80,3 +82,40 @@ export const erc20Abi = [
 ] as const;
 
 export const STATUS_LABEL = ["Proposed", "Funded", "Delivered"] as const;
+
+// SubscriptionRegister: the record of who subscribed, on what terms, and what
+// their money funded. Reads only; subscribing goes through the desk with wagmi.
+export const registerAbi = [
+  { type: "function", name: "nextCertificateId", stateMutability: "view", inputs: [], outputs: [{ type: "uint256" }] },
+  { type: "function", name: "drawdownCount", stateMutability: "view", inputs: [], outputs: [{ type: "uint256" }] },
+  {
+    type: "function",
+    name: "subscriptions",
+    stateMutability: "view",
+    inputs: [{ type: "uint256" }],
+    outputs: [
+      { name: "seriesId", type: "uint16" },
+      { name: "operator", type: "address" },
+      { name: "tickets", type: "uint96" },
+      { name: "subscribedAt", type: "uint64" },
+      { name: "maturesAt", type: "uint64" },
+      { name: "couponBps", type: "uint16" },
+      { name: "principal", type: "uint256" },
+    ],
+  },
+  {
+    type: "function",
+    name: "drawdowns",
+    stateMutability: "view",
+    inputs: [{ type: "uint256" }],
+    outputs: [
+      { name: "commonsId", type: "uint256" },
+      { name: "amount", type: "uint256" },
+      { name: "at", type: "uint64" },
+    ],
+  },
+  { type: "function", name: "fundedCommonsOf", stateMutability: "view", inputs: [{ type: "uint256" }], outputs: [{ type: "uint256[]" }] },
+  { type: "function", name: "couponOverTerm", stateMutability: "view", inputs: [{ type: "uint256" }], outputs: [{ type: "uint256" }] },
+  { type: "function", name: "certificatesOf", stateMutability: "view", inputs: [{ type: "address" }], outputs: [{ type: "uint256[]" }] },
+  { type: "function", name: "subscribe", stateMutability: "nonpayable", inputs: [{ name: "seriesId", type: "uint16" }, { name: "tickets", type: "uint96" }], outputs: [{ type: "uint256" }] },
+] as const;

@@ -3,10 +3,11 @@
 **Built by Clara Gromaches at ETHGlobal Mumbai, November 2026.** Part of the
 Tourism-to-Housing Fund, a [Komma](https://www.komma.systems/en/tourism-to-housing)
 pilot. Not entered into the hackathon judging.
-A curated guide where travellers book extraordinary places to stay, and a share
-of what they pay flows into a transparent on-chain **fund** that acquires
-permanently affordable housing for the people who live there. Every euro is
-verifiable on Arc.
+Rebuilt in December 2026 as a **subscription desk**. Accommodation businesses in
+Catalonia buy tickets into a standing pool, and a housing cooperative draws on
+that pool to buy a building inside the two-month pre-emption window the law
+gives it. Each subscriber holds a non-transferable certificate recording the
+terms and the homes their money funded.
 
 - **Live:** https://tourism-to-housing.pages.dev
 - **Chain:** Arc testnet (Circle), chainId 5042002, settled in EURC
@@ -14,30 +15,32 @@ verifiable on Arc.
 
 ## The problem
 
-Tourism draws enormous value out of the places people visit and leaves the costs
-behind: rising rents, displaced residents, a social fabric worn thin. In
-Barcelona over a decade tourist numbers rose by half while rents climbed 68% and
-salaries by 3.4%. The capital to buy land and buildings before the speculative
-market does is exactly what non-profit housing cannot reach.
+When a building in Barcelona is sold, a tenants' organisation, a housing
+cooperative or the city has two months to buy it at the price in the deed, and
+silence counts as waiver. Almost nobody can use that right, because two months is
+not long enough to raise the money. Barcelona's 2026 housing budget is 240
+million euros, of which 20 million is the pre-emption pot for the whole year,
+against 10,376 million euros of direct tourist spending in the city in 2025.
+Capital has to be standing before the notification arrives.
 
 ## How it works
 
-A guide and booking front, backed by a fund:
+1. **Operators subscribe.** An accommodation business buys tickets of 1,000 EURC,
+   in packs of 25, 100 or 500, or any number from five upwards. The coupon is
+   **2.75% a year over five years**, the same at every size.
+2. **The pool stands ready.** Capital is in place before a particular building
+   comes up.
+3. **A cooperative draws on it.** When a sale triggers the right of pre-emption,
+   a cooperative borrows at **3.00%** and buys inside the two months. The 25
+   basis points between the two rates are the first-loss buffer, so the return is
+   funded by the structure and never out of what residents pay.
+4. **Stewards attest delivery.** Homes and square metres delivered are recorded
+   on-chain, and the subscriber's certificate carries that count.
 
-1. **Operators contribute.** Each featured stay routes a fixed share of revenue
-   into the pool (graded Gold 3.5%, Silver 2.5%, Copper 2%).
-2. **The fund lends.** The pool acts as first-loss capital and lends to local
-   housing commons (cooperatives, community land trusts), unlocking credit at
-   several times its size.
-3. **The homes are locked.** Each funded commons is recorded on-chain with a
-   pointer to its legal wrapper, holding it off the speculative market for good.
-4. **Stewards prove it.** Delivery of homes and square metres is attested
-   on-chain; the guide can show no star the chain does not back.
-
-The core move is transvestment: value crosses once, out of tourism and into
-commons that cannot be seized. The one-way lock is on the funded homes, not the
-operators' capital, so operators keep their principal plus a concessionary 2.5%
-return funded by the structure, never by residents.
+The register is deliberately **not** the security. If an ethical finance
+cooperative hosts the issue under Spanish cooperative law, its títols
+participatius (participatory bonds) remain the instrument and this stack keeps
+the subscription record and the verification underneath them.
 
 ## Architecture
 
@@ -45,18 +48,25 @@ return funded by the structure, never by residents.
 
 | Contract | Address | Role |
 |---|---|---|
-| `TourismImpactPool` | `0x714272F6cB38A74a6A78464406a5b0d5199024Dd` | ERC-4626 fund: deposits, lending, 2.5% coupon, sets certificate tier |
-| `ImpactCertificate` | `0xe78C3C1C8FDd6E07107d1d2A6AE113734A0010DA` | soulbound tiered ★/★★/★★★ credential |
+| `SubscriptionRegister` | deploy with `scripts/deploy-register-arc.js` | series terms, ticket subscriptions, non-transferable certificates, drawdown record |
+| `TourismImpactPool` | `0x714272F6cB38A74a6A78464406a5b0d5199024Dd` | ERC-4626 pool: subscriptions, lending to cooperatives, interest accrual |
+| `ImpactCertificate` | `0xe78C3C1C8FDd6E07107d1d2A6AE113734A0010DA` | soulbound operator credential from the original build |
 | `HousingCommonsRegistry` | `0xcB18A2efc62A3Ff4821E319Fec16291908861C28` | ERC-721 per commons: geohash + legal-wrapper pointer |
 | `ProofOfImpact` | `0xD1AA2dfA028a44BC6b145ADF43251B56306972F7` | steward attestations of homes + m² delivered |
 | EURC (Circle) | `0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a` | the euro stablecoin the fund settles in |
 
 ### Frontend
 
-Next.js (static export) + Tailwind. **The Guide** and **stay detail** sell the
-places; **the Ledger** reads pool value, credit, coupon and the commons registry
-live from Arc in-browser; **the Studio** is the wallet-connected back of house
-(contribute, lend, attest), each a real Arc transaction.
+Next.js (static export) + Tailwind. Five routes: **the instrument** (`/`), **the
+subscription desk** (`/subscribe`, wallet-connected), **the certificate**
+(`/certificate?id=`), **the ledger** (`/ledger`) and **governance**
+(`/governance`). Figures come from `lib/terms.ts` (the commercial terms) and
+`lib/figures.ts` (external numbers, each with a source, and nothing renders
+unless it is marked verified). `lib/retorn.ts` is the mock adapter and
+`lib/retorn-live.ts` reads the same shapes from Arc.
+
+The original ETHGlobal guide is still in the repo at `/stays` and `/studio`,
+off the navigation.
 
 ## Repository layout
 
@@ -75,7 +85,8 @@ Prerequisites: Node 22+.
 cd contracts
 npm ci
 npm run compile      # solc (wasm) -> build/
-npm test             # in-memory EVM suite (8 assertions)
+npm test             # in-memory EVM suite for the pool (11 assertions)
+npm run test:register # SubscriptionRegister suite (22 assertions)
 
 # Deploy to Arc testnet (needs contracts/.env with DEPLOYER_PRIVATE_KEY)
 node scripts/deploy-arc.js

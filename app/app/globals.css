@@ -89,3 +89,130 @@ body {
   background-size: 14px 14px, 18px 18px;
   mix-blend-mode: overlay;
 }
+
+/* ---------------------------------------------------------------------------
+   Retorn, the subscription desk (rebuild, Dec 2026).
+   A prospectus rather than a field guide: document typography, a measure that
+   holds about 70 characters, rules instead of cards, figures set in the serif,
+   labels in the mono. The field-guide rules above are kept so the older /stays
+   and /studio pages still render.
+   --------------------------------------------------------------------------- */
+
+@theme inline {
+  --font-serif: "Source Serif 4", Georgia, serif;
+}
+
+.doc {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.doc p {
+  max-width: 34rem;
+  margin-bottom: 1.05em;
+}
+.doc p.wide {
+  max-width: 44rem;
+}
+
+/* Section label: small, mono, spaced, sitting above a rule. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+}
+
+/* A figure set as a figure, in the serif, with the unit kept small. */
+.stat {
+  font-family: var(--font-serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Tables read as a statement of account. */
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.ledger-table th {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+  font-weight: 500;
+  text-align: left;
+  padding: 0 0 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ledger-table td {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+.ledger-table td.num,
+.ledger-table th.num {
+  text-align: right;
+}
+
+/* The one accent: a thin rust rule under a section heading. */
+.marker::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 2px;
+  background: var(--rust);
+  margin-bottom: 1.1rem;
+}
+
+/* Source note under a figure or a claim. */
+.source {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.source a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.testnet-bar {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+/* Certificate, built to print. */
+.certificate {
+  border: 1px solid var(--ink);
+  background: #fbf7ee;
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .certificate {
+    border: 1px solid #000;
+    background: #fff;
+  }
+  @page {
+    margin: 18mm 22mm;
+  }
+}

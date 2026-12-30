@@ -1,0 +1,68 @@
+# Decisions, Retorn site rebuild for the Mozilla application
+
+Appended as each decision is settled. Newest at the bottom.
+
+**29 Dec 2026.** The live prototype (traveller guide, stays, Gold / Silver / Copper
+revenue share) contradicts the LOI submitted 18 Dec, which describes tourism
+businesses buying bonds into a standing pool. The site gets rebuilt at the same URL,
+`tourism-to-housing.pages.dev`, same Cloudflare Pages project.
+
+**29 Dec 2026.** Deadline for the rebuild is mid-February 2027. Mozilla invitations go
+out 16 Feb, full application 12 Mar.
+
+**30 Dec 2026.** Two phases. Phase A is the whole front end against the mock adapter.
+Phase B puts a subscription register on Arc testnet and switches the live adapter over.
+
+**30 Dec 2026.** The chain layer is a subscription register, never the issuer of the
+security. If an ethical finance cooperative hosts a standing issue later, the register
+sits under their issue. This keeps the site from answering a legal question the LOI
+says is still open (Q1 milestone commissions counsel on collective investment rules).
+
+**30 Dec 2026.** Bond sold as tickets. Ticket denomination 1,000 EURC.
+
+**30 Dec 2026.** Coupon 2.75% to the subscriber at every size. Cooperative borrows at
+3.00%. The 25 basis points are the first-loss buffer, which is what makes the claim
+that the return is funded by the structure coherent. Note the deployed pool currently
+carries `rateBps: 300`.
+
+**30 Dec 2026.** Term five years per series.
+
+**30 Dec 2026.** Pack ladder raised twice. Final: 25 / 100 / 500 tickets (25,000 /
+100,000 / 500,000 EURC), plus a custom subscription from 5 tickets upwards with no
+ceiling. Reason: operators run from a six-room guesthouse to a monument attraction
+distributing millions, and a building in Barcelona costs millions, so a pack ladder
+topping out at 50,000 described a pool that could not buy anything.
+
+**30 Dec 2026.** No invented figures anywhere on the site. Every external number
+carries a source or comes out of the testnet contracts, and testnet figures are
+labelled as testnet. The Sostre Cívic 500 euro ticket figure is not printed until
+Clara confirms it.
+
+**30 Dec 2026.** Scope returns to Catalonia, since Target Users and Project Impact in
+the LOI both argue from Barcelona.
+
+**30 Dec 2026, figures checked.** Three corrections came out of verifying the LOI's numbers
+against sources. (1) Barcelona's 2026 budget sets aside **20 million euros specifically for
+tanteig i retracte**, which is a far sharper number than the 240 million housing total and is
+now the centre of the argument on the homepage. (2) Direct tourist spending in the city was
+**10,376 million euros in 2025** from 26.1 million visitors, so the LOI's "10.4 billion" is
+right as a rounding, and the whole-destination figure is 14,041 million. (3) Coop57's
+participatory bonds are **1,000 euros at 2%** and La Borda's 2017 issue was **865 bonds of
+1,000 euros at 1.75% over three years**, which independently validates the 1,000 EURC ticket
+and puts Retorn's 2.75% above both comparable instruments. That comparison is now a table on
+/subscribe.
+
+**30 Dec 2026.** The Coop57 subscriber count is not printed anywhere: Coop57 says 248 and the
+press says 213. Casa Orsola, the Sindicat's 73 buildings and the Barcelona density figures
+stay out of the site until they are checked, held in lib/figures.ts with verified: false.
+
+**30 Dec 2026, Phase A built.** Six routes on the mock adapter: /, /subscribe, /certificate,
+/commons, /ledger, /governance. /stays and /studio stay in the repo, off the navigation,
+nothing deleted. Typography moved to Source Serif 4 and the field-guide decoration (stars,
+plates, dot texture) dropped for a prospectus look.
+
+**30 Dec 2026, Phase B built.** `SubscriptionRegister.sol`, 22 passing tests. It holds the
+series terms, mints a non-transferable certificate per subscription, and records drawdowns so
+a certificate can show what it funded without claiming a building bought before it was made.
+It never holds the money: the asset goes straight into the pool with the shares to the
+subscriber. Deploy script written and not run, since that spends from the deployer key.
