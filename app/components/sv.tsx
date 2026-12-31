@@ -11,13 +11,13 @@ export function SvHeader() {
           <span className="font-semibold tracking-[-0.03em] text-[1.05rem]">Retorn</span>
         </Link>
         <nav className="hidden md:flex items-center gap-7 text-[0.925rem] sv-muted">
-          <Link href="/#how" className="hover:text-black">How it works</Link>
-          <Link href="/#rate" className="hover:text-black">Rate</Link>
-          <Link href="//ledger" className="hover:text-black">Ledger</Link>
-          <Link href="//governance" className="hover:text-black">Governance</Link>
+          <Link href="/mechanism" className="hover:text-black">Mechanism</Link>
+          <Link href="/prototype" className="hover:text-black">Prototype</Link>
+          <Link href="/governance" className="hover:text-black">Governance</Link>
+          <Link href="/open-source" className="hover:text-black">Open source</Link>
         </nav>
-        <Link href="//subscribe" className="sv-btn sv-btn--primary">
-          Subscribe
+        <Link href="/prototype" className="sv-btn sv-btn--primary">
+          Explore the prototype
         </Link>
       </div>
     </header>
@@ -55,23 +55,29 @@ export function SvFooter() {
             <span className="font-semibold tracking-[-0.03em]">Retorn</span>
           </div>
           <p className="mt-4 max-w-sm leading-relaxed">
-            A standing pool that lets housing cooperatives in Catalonia buy inside the two-month
-            pre-emption window. Built by Clara Gromaches, a Komma pilot.
+            An open prototype exploring how tourism revenue could give housing communities in
+            Barcelona the capital and the speed to act when a building comes up. Independently
+            developed by Clara Gromaches, architect and systems designer for housing and land
+            commons, in the context of Komma&apos;s research.
           </p>
         </div>
         <div>
-          <p className="text-white font-medium mb-3">Product</p>
+          <p className="text-white font-medium mb-3">The prototype</p>
           <ul className="space-y-2">
-            <li><Link href="//subscribe">Subscribe</Link></li>
-            <li><Link href="//ledger">Ledger</Link></li>
-            <li><Link href="//certificate">Certificates</Link></li>
-            <li><Link href="//governance">Governance</Link></li>
+            <li><Link href="/prototype">Guided walkthrough</Link></li>
+            <li><Link href="/mechanism">Mechanism</Link></li>
+            <li><Link href="/ledger">Ledger</Link></li>
+            <li><Link href="/certificate">Credentials</Link></li>
+            <li><Link href="/governance">Governance</Link></li>
+            <li><Link href="/subscribe">Testnet subscription desk</Link></li>
           </ul>
         </div>
         <div>
           <p className="text-white font-medium mb-3">Open</p>
           <ul className="space-y-2">
-            <li><a href="https://github.com/komma-systems/tourism-to-housing">Source, MIT</a></li>
+            <li><Link href="/open-source">Architecture and source</Link></li>
+            <li><a href="https://github.com/komma-systems/tourism-to-housing">Repository, MIT</a></li>
+            <li><a href="https://claragromaches.com/">claragromaches.com</a></li>
             <li><a href="https://testnet.arcscan.app">Contracts on Arcscan</a></li>
             <li><a href="mailto:clara@komma.systems?subject=Retorn">clara@komma.systems</a></li>
           </ul>
@@ -79,7 +85,10 @@ export function SvFooter() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-6xl px-6 py-5 text-[0.82rem] flex flex-wrap gap-4 justify-between">
-          <span>Prototype on the Arc testnet. No money is raised here and no building has been bought.</span>
+          <span>
+            Experimental prototype. No real funds are accepted, no money has been raised, no
+            property has been acquired, and nothing here is an offer or solicitation.
+          </span>
           <span>Barcelona</span>
         </div>
       </div>

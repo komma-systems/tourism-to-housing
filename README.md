@@ -1,50 +1,74 @@
-# Tourism-to-Housing Impact Pool
+# Retorn, tourism to housing commons
 
-**Built by Clara Gromaches at ETHGlobal Mumbai, November 2026.** Part of the
-Tourism-to-Housing Fund, a [Komma](https://www.komma.systems/en/tourism-to-housing)
-pilot. Not entered into the hackathon judging.
-Rebuilt in December 2026 as a **subscription desk**. Accommodation businesses in
-Catalonia buy tickets into a standing pool, and a housing cooperative draws on
-that pool to buy a building inside the two-month pre-emption window the law
-gives it. Each subscriber holds a non-transferable certificate recording the
-terms and the homes their money funded.
+**An experimental open prototype, independently developed by Clara Gromaches with
+AI assistance, in the context of [Komma](https://www.komma.systems/)'s research.**
+Started at ETHGlobal Mumbai in November 2026 and rebuilt since.
+
+It explores how tourism revenue could give housing communities in Barcelona the
+capital and the speed to acquire buildings and hold them permanently out of the
+market, and how the commitments, approvals and verification around such an
+acquisition could be recorded so that anyone can check them.
+
+**No real funds are accepted, no money has been raised, no property has been
+acquired, and nothing in this repository is an offer or a solicitation.**
 
 - **Live:** https://tourism-to-housing.pages.dev
-- **Chain:** Arc testnet (Circle), chainId 5042002, settled in EURC
+- **Chain:** Arc testnet (Circle), chain id 5042002, test EURC
 - **Explorer:** https://testnet.arcscan.app
+- **Licence:** MIT
 
 ## The problem
 
-When a building in Barcelona is sold, a tenants' organisation, a housing
-cooperative or the city has two months to buy it at the price in the deed, and
-silence counts as waiver. Almost nobody can use that right, because two months is
-not long enough to raise the money. Barcelona's 2026 housing budget is 240
-million euros, of which 20 million is the pre-emption pot for the whole year,
-against 10,376 million euros of direct tourist spending in the city in 2025.
-Capital has to be standing before the notification arrives.
+When a building in Barcelona changes hands, the community side rarely has the
+money or the decision ready, and the opportunity is short-lived. Pre-emption,
+tanteig i retracte, is **not** a right that a housing cooperative holds: it
+belongs to the administration. Barcelona's ordinance lets the Council transfer
+the right to residents and non-profit entities, or exercise it jointly with them,
+for buildings it does not take itself, and the deadline for exercising tanteig is
+two months from the owner's notification to the Council, suspendable by up to 15
+days while the building is visited. Eligibility, scope and deadlines depend on
+the property, the applicable law and the rights holder.
 
-## How it works
+For scale, the city of Barcelona recorded 16 million visitors and 10,375.6
+million euros of spending directly related to tourism in 2025. The 26.1 million
+visitors and 14,040.7 million euros widely quoted are the whole Destination
+Barcelona figure, city plus surrounding region, and the two must not be mixed.
+Tourism spending is a measure of money moving through the city, not of the
+property transaction market.
 
-1. **Operators subscribe.** An accommodation business buys tickets of 1,000 EURC,
-   in packs of 25, 100 or 500, or any number from five upwards. The coupon is
-   **2.75% a year over five years**, the same at every size.
-2. **The pool stands ready.** Capital is in place before a particular building
-   comes up.
-3. **A cooperative draws on it.** When a sale triggers the right of pre-emption,
-   a cooperative borrows at **3.00%** and buys inside the two months. The 25
-   basis points between the two rates are the first-loss buffer, so the return is
-   funded by the structure and never out of what residents pay.
-4. **Stewards attest delivery.** Homes and square metres delivered are recorded
-   on-chain, and the subscriber's certificate carries that count.
+## What this actually is
+
+| Capability | State | Provenance |
+|---|---|---|
+| Guided walkthrough at `/prototype`: commitment, case, approval, allocation, closing, verification, credential | **Runs** | Deterministic state machine in `app/lib/demo.ts`, local to the browser tab. 45 assertions. |
+| Agreement and credential schemas, draft 0.1 | **Runs** | `app/public/schemas`, engine-agnostic JSON Schema. 10 assertions. |
+| Interest form on `/subscribe`, no wallet | **Runs** | Composes an email in the visitor's own client. Stores nothing. |
+| Opt-in testnet subscription on `/subscribe` | **Runs** | Real transaction against the deployed pool with a **test** token. |
+| Five contracts on Arc testnet | **Runs** | Bytecode confirmed present at each address on 30 December 2026. |
+| `SubscriptionRegister` contract | **Written, not deployed** | 22 assertions passing locally. Nothing on the site reads it. |
+| Ledger, credential and case views | **Simulated** | The site serves the mock adapter, so every operator, building and amount there is fixed demo data held in `app/lib/retorn.ts`, not a chain read. |
+| Approval, allocation and verification on chain | **Planned** | Exists only in the local walkthrough. Whether it belongs on chain at all is open. |
+| Legal form of the instrument, and who may issue it | **Open** | No legal opinion has been obtained. This is the first piece of work, not a settled question. |
 
 The register is deliberately **not** the security. If an ethical finance
-cooperative hosts the issue under Spanish cooperative law, its títols
+cooperative hosts an issue under Spanish cooperative law, its títols
 participatius (participatory bonds) remain the instrument and this stack keeps
 the subscription record and the verification underneath them.
 
+## Illustrative financing terms
+
+Tickets of 1,000 euros, from five upwards, 2.75 per cent a year to the
+contributor, 3.00 per cent to the housing organisation, five years. These are
+**prototype parameters**, agreed with nobody. The 25 basis point difference is an
+illustrative spread before operating costs, losses and liquidity needs. It is not
+a funded reserve, it is not modelled as first-loss protection, and it guarantees
+nothing. Repayment, the maturity mismatch, defaults, reserves, liquidity, the
+issuer structure and investor eligibility all need qualified finance and legal
+partners.
+
 ## Architecture
 
-### Contracts (Solidity 0.8.24, OpenZeppelin v5), live on Arc testnet
+### Contracts (Solidity 0.8.24, OpenZeppelin v5) on Arc testnet
 
 | Contract | Address | Role |
 |---|---|---|
@@ -53,20 +77,28 @@ the subscription record and the verification underneath them.
 | `ImpactCertificate` | `0xe78C3C1C8FDd6E07107d1d2A6AE113734A0010DA` | soulbound operator credential from the original build |
 | `HousingCommonsRegistry` | `0xcB18A2efc62A3Ff4821E319Fec16291908861C28` | ERC-721 per commons: geohash + legal-wrapper pointer |
 | `ProofOfImpact` | `0xD1AA2dfA028a44BC6b145ADF43251B56306972F7` | steward attestations of homes + m² delivered |
-| EURC (Circle) | `0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a` | the euro stablecoin the fund settles in |
+| `MockEURC` | `0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a` | the **test** token the prototype settles in, six decimals. Not Circle's EURC and not money. |
 
 ### Frontend
 
-Next.js (static export) + Tailwind. Five routes: **the instrument** (`/`), **the
-subscription desk** (`/subscribe`, wallet-connected), **the certificate**
-(`/certificate?id=`), **the ledger** (`/ledger`) and **governance**
-(`/governance`). Figures come from `lib/terms.ts` (the commercial terms) and
-`lib/figures.ts` (external numbers, each with a source, and nothing renders
-unless it is marked verified). `lib/retorn.ts` is the mock adapter and
-`lib/retorn-live.ts` reads the same shapes from Arc.
+Next.js with a static export, plus Tailwind. Routes: the overview (`/`), the
+mechanism and the illustrative terms (`/mechanism`), the guided walkthrough
+(`/prototype`), the subscription desk (`/subscribe`, interest form plus an
+opt-in testnet path), a credential (`/certificate?id=`), a case (`/commons?id=`),
+the ledger (`/ledger`), governance and the pilot roadmap (`/governance`), and
+the architecture (`/open-source`).
 
-The original ETHGlobal guide is still in the repo at `/stays` and `/studio`,
-off the navigation.
+- `app/lib/terms.ts` holds the illustrative commercial terms, in one place.
+- `app/lib/figures.ts` holds every external number with its source, and nothing
+  renders unless it is marked verified. Three numbers were corrected and one
+  removed on 30 December 2026; the rejected one is kept in the file, marked
+  unverified, so it is not reintroduced.
+- `app/lib/demo.ts` is the walkthrough's state machine, pure and testable.
+- `app/lib/retorn.ts` is the mock adapter in use, and `app/lib/retorn-live.ts`
+  reads the same shapes from Arc. Switching is one export.
+
+The original ETHGlobal guide is still in the repo at `/stays` and `/studio`, off
+the navigation.
 
 ## Repository layout
 
@@ -92,11 +124,17 @@ npm run test:register # SubscriptionRegister suite (22 assertions)
 node scripts/deploy-arc.js
 node scripts/seed-arc.js
 
-# App: run and build
+# App: run, test and build
 cd ../app
 npm ci
 npm run dev          # http://localhost:3000
+npm test             # walkthrough state machine (45) + schemas (10)
+npm run lint
+npx tsc --noEmit
 npm run build        # static export -> out/
+
+# Deploy the static export to Cloudflare Pages (direct upload, no git integration)
+npx wrangler pages deploy out --project-name tourism-to-housing --branch main
 ```
 
 The app's live contract addresses live in `app/lib/contracts.ts`; the Arc chain
@@ -107,6 +145,10 @@ definition in `app/lib/arc.ts`.
 - `contracts/npm test` runs the suite in an ephemeral EVM (ganache), covering the
   soulbound certificate, tiering on deposit, lend/repay with proof-of-impact, and
   access control. It needs no external services.
+- `app/npm test` runs the walkthrough's state machine (45 assertions: balance
+  conservation, the approval gate, the verification gate, refusals, expiry,
+  reset) and the schemas (10 assertions, including that an outcome credential
+  without a verification is rejected). Neither needs a network.
 - GitHub Actions (`.github/workflows/ci.yml`) compiles and tests the contracts
   and builds the app on every push and pull request.
 

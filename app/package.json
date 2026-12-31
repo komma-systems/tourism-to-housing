@@ -10,7 +10,10 @@
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "test:demo": "tsc lib/demo.ts lib/terms.ts --outDir .test-build --module commonjs --target es2020 --skipLibCheck --esModuleInterop && node scripts/test-demo.js",
+    "test:schemas": "node scripts/test-schemas.js",
+    "test": "npm run test:demo && npm run test:schemas"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.16",
@@ -26,6 +29,8 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
     "tailwindcss": "^4",

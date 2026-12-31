@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tourism-to-housing.pages.dev/schemas/acquisition-case-0.1.schema.json",
+  "title": "Retorn acquisition case, draft 0.1",
+  "description": "An eligible acquisition a housing organisation puts to a community allocation group. Engine-agnostic on purpose: nothing in this schema assumes a blockchain, a particular database or any Komma software. Draft, unversioned in practice, expected to change through co-design.",
+  "type": "object",
+  "required": ["id", "jurisdiction", "homes", "priceMinor", "currency", "requestMinor", "eligibility", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "description": "Case reference, unique to the issuing register." },
+    "jurisdiction": { "type": "string", "description": "Where the applicable pre-emption or acquisition law sits, for example ES-CT." },
+    "locality": { "type": "string", "description": "District or neighbourhood. Never a street address, because the residents are identifiable from one." },
+    "homes": { "type": "integer", "minimum": 1 },
+    "floorAreaSqm": { "type": "number", "minimum": 0 },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "priceMinor": { "type": "integer", "minimum": 0, "description": "Price in minor units, to avoid floating point in money." },
+    "ownFundsMinor": { "type": "integer", "minimum": 0 },
+    "requestMinor": { "type": "integer", "minimum": 0, "description": "Amount requested from the pool." },
+    "windowClosesOn": { "type": "string", "format": "date", "description": "End of the decision window, where one applies." },
+    "eligibility": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "met"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "met": { "type": "boolean" },
+          "evidenceRef": { "type": "string", "description": "A pointer to evidence held off the public record, never the evidence itself." },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["available", "submitted", "approved", "declined", "allocated", "closed", "verified", "expired"]
+    },
+    "allocatedMinor": { "type": "integer", "minimum": 0 },
+    "declineReason": { "type": "string" }
+  }
+}

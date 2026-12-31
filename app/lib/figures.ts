@@ -20,12 +20,41 @@ export const FIGURES: Record<string, Figure> = {
   tourismSpend: {
     id: "tourismSpend",
     value: "10,376 million euros",
-    label: "direct tourist spending in the city of Barcelona in 2025, from 26.1 million visitors",
+    label: "spending directly related to tourism in the city of Barcelona, 2025",
     source: "Observatori del Turisme a Barcelona, via Ajuntament de Barcelona",
-    url: "https://ajuntament.barcelona.cat/turisme/ca/latest-news/news/barcelona-registra-261-milions-de-visitants-i-14-041-milions-deuros-el-2025-1611544",
+    url: "https://ajuntament.barcelona.cat/turisme/en/actualitat/noticies/barcelona-recorded-26-1-million-visitors-and-eur14-041-billion-in-2025-1611665",
     asof: "2025",
     verified: true,
-    note: "14,041 million across the whole Barcelona destination, including the region.",
+    note:
+      "10,375.6 million in the city. The 14,040.7 million figure covers the whole Destination " +
+      "Barcelona, city plus surrounding region, and must not be quoted as the city's.",
+  },
+  cityVisitors: {
+    id: "cityVisitors",
+    value: "16 million visitors",
+    label:
+      "to the city of Barcelona in 2025, in regulated and other accommodation and staying with friends and family, up 2.9 per cent on 2024",
+    source: "Ajuntament de Barcelona",
+    url: "https://ajuntament.barcelona.cat/turisme/en/latest-news/news/barcelona-welcomes-16-million-visitor-in-2025-a-29-increase-on-the-previous-year-1597951",
+    asof: "2025",
+    verified: true,
+    note:
+      "26.1 million is Destination Barcelona, city plus region. The two must not be mixed, and " +
+      "neither is a measure of the property transaction market.",
+  },
+  preemptionRight: {
+    id: "preemptionRight",
+    value: "two months",
+    label:
+      "the deadline for exercising tanteig, running from the owner's notification to the Council, suspendable by up to 15 days while the building is visited. The right belongs to the administration, and Barcelona's ordinance lets the Council transfer it to residents and non-profit entities, or exercise it jointly with them",
+    source: "Ajuntament de Barcelona, ordinance on tanteig i retracte",
+    url: "https://ajuntament.barcelona.cat/premsa/2025/03/18/aprovada-inicialment-la-nova-ordenanca-del-dret-de-tanteig-i-retracte/",
+    asof: "initially approved March 2025",
+    verified: true,
+    note:
+      "Press and Council sources, against an initially approved ordinance. Eligibility, scope and " +
+      "deadlines depend on the property, the applicable law and the rights holder, and the " +
+      "consolidated text should be read in the BOPB before any legal reliance.",
   },
   housingBudget: {
     id: "housingBudget",
@@ -89,6 +118,15 @@ export const FIGURES: Record<string, Figure> = {
 
   // Not yet checked against a source. These stay out of the page until Clara
   // confirms them or a primary source is found.
+  rentsVsIncomes: {
+    id: "rentsVsIncomes",
+    value: "",
+    label:
+      "rents up 66.7 per cent against incomes up 28.1 per cent, Barcelona, 2013 to 2023. Checked on 30 December 2026 and not confirmed: 66.7 per cent appears to describe the Balearic Islands, the municipal report it was attributed to returns 404, and no source states the 28.1 per cent income figure. Left here so it is not reintroduced",
+    source: "Rejected, no primary source",
+    asof: "2013 to 2023",
+    verified: false,
+  },
   casaOrsola: {
     id: "casaOrsola",
     value: "",

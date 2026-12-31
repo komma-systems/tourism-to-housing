@@ -12,7 +12,17 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Build output and the compiled copy used by the node test scripts.
+    ".open-next/**",
+    ".test-build/**",
   ]),
+  // The test scripts are plain CommonJS run by node, not part of the bundle.
+  {
+    files: ["scripts/**/*.js"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

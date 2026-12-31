@@ -100,3 +100,38 @@ out the finance manager of a hotel, who is the actual reader.
 Deployed to tourism-to-housing.pages.dev (Cloudflare Pages, direct upload,
 deployment a18cf371). The branch rebuild-subscription-desk is pushed. Merging it
 into main is Clara's call.
+
+## 31 December 2026, the external review brief
+
+Worked through a detailed outside review of the live prototype. The substantive
+changes, as distinct from the cosmetic ones.
+
+Three figure corrections and one removal. The site had attached 26.1 million
+visitors to the city of Barcelona; that is the Destination Barcelona figure,
+city plus region, and the city figure is 16 million with 10,375.6 million euros
+of direct tourism spending. A rents-against-incomes pair proposed in the review
+could not be verified and was not used: 66.7 per cent appears to describe the
+Balearic Islands and the municipal report it was attributed to returns 404.
+
+The pre-emption claim was overstated. The right belongs to the administration,
+not to a housing cooperative. Barcelona's ordinance lets the Council transfer it
+to residents and non-profit entities, which is the mechanism this project would
+actually serve, and the two-month deadline runs from the owner's notification to
+the Council.
+
+The first-loss buffer claim was withdrawn. The 25 basis point difference is now
+described as an illustrative spread before costs, losses and liquidity, because
+it is not funded, documented or modelled as first-loss protection.
+
+The front door is no longer a financial product. Coupon, term and packs moved
+off the homepage to /mechanism under an explicit illustrative-terms heading.
+Navigation is Mechanism, Prototype, Governance, Open source.
+
+A guided no-wallet walkthrough is the new centrepiece at /prototype, built on a
+pure state machine with 45 tests. It refuses to allocate beyond committed
+capital, to allocate without approval, to approve with an unmet condition, to
+verify before closing, and to issue a homes-secured credential without a
+verification.
+
+The ledger now declares that it is serving fixed demo data rather than chain
+records, which it did not before.
